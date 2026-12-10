@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <title>彈出視窗預覽</title>
+  <link rel="stylesheet" href="/popup.css">
+</head>
+<body>
+  <!-- 用假資料載入真正的 popup.html 內容，檢查版面用。 -->
+  <script src="/test/chrome-stub.js"></script>
+  <script>
+    const now = Date.now();
+    Object.assign(window.__store, {
+      enabled: true,
+      stats: {
+        total: 37,
+        lastClaimAt: now - 4 * 60 * 1000,
+        lastChannel: 'teststreamer',
+        since: now - 6 * 86400 * 1000,
+        channels: { teststreamer: 21, another_streamer_with_long_name: 11, third: 5 },
+      },
+    });
+    // 網址加 ?tab=none 可以看「分頁沒有在執行」的樣子。
+    if (new URLSearchParams(location.search).get('tab') !== 'none') {
+      chrome.runtime.onMessage.addListener((msg, sender, send) =>
+        send({ channel: 'otherstreamer', enabled: true, watchingSince: now - 7 * 60 * 1000, hasSummary: true, hasBonus: false, busy: false, retryIn: 0 }),
+      );
+    }
+    fetch('/popup.html')
+      .then((r) => r.text())
+      .then((html) => {
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        doc.querySelectorAll('script').forEach((s) => s.remove());
+        document.body.append(...doc.body.childNodes);
+        const script = document.createElement('script');
+        script.src = '/popup.js';
+        document.body.append(script);
+      });
+  </script>
+</body>
+</html>

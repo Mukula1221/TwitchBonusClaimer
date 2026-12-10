@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <title>寶箱自動領取測試</title>
+  <style>
+    body { margin: 20px; font: 14px/1.6 system-ui, "Microsoft JhengHei UI", sans-serif; }
+    .community-points-summary { display: flex; gap: 8px; padding: 8px; border: 1px dashed #9146ff; width: max-content; }
+    #outside { margin-top: 8px; min-height: 28px; }
+    .pass { color: #15803d; }
+    .fail { color: #c00; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <h1>寶箱自動領取測試</h1>
+  <p>網址路徑當作實況台名稱，例如 /teststreamer。全部跑完約 50 秒。</p>
+  <div class="community-points-summary">
+    <button id="balance" aria-label="點數餘額">1,234 點</button>
+  </div>
+  <div id="outside"></div>
+  <ol id="results"></ol>
+  <p id="done"></p>
+
+  <script src="/test/chrome-stub.js"></script>
+  <script src="/content.js"></script>
+  <script src="/test/harness.js"></script>
+</body>
+</html>
