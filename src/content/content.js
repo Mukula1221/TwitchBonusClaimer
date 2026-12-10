@@ -1,8 +1,7 @@
+'use strict';
 // 在 Twitch 實況台自動偵測「額外獎勵」寶箱並點擊領取。
 // Twitch 是單頁應用，換台不會重新載入頁面，所以用 MutationObserver 一直盯著畫面變化。
 (() => {
-  'use strict';
-
   // 點數區塊：聊天室輸入框下方、顯示目前點數的那一塊，寶箱就出現在它旁邊。
   const SUMMARY_SELECTOR = '.community-points-summary, [data-test-selector="community-points-summary"]';
   // 寶箱圖示的 class，不受介面語言影響，是主要的判斷依據。
