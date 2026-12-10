@@ -1,0 +1,268 @@
+{
+  "locale_code": {
+    "message": "ru"
+  },
+  "lang_tag": {
+    "message": "ru"
+  },
+  "ext_name": {
+    "message": "Twitch Bonus Claimer"
+  },
+  "ext_short_name": {
+    "message": "Bonus Claimer"
+  },
+  "ext_description": {
+    "message": "Автоматически находит и нажимает бонусный сундук на каналах Twitch, чтобы собирать баллы канала.",
+    "description": "Store and extensions-page description."
+  },
+  "pop_toggle_title": {
+    "message": "Включить или приостановить автосбор",
+    "description": "Tooltip of the on/off switch in the popup header."
+  },
+  "pop_toggle_label": {
+    "message": "Автосбор бонусных сундуков",
+    "description": "Screen reader label of the on/off switch."
+  },
+  "pop_status_on": {
+    "message": "Включено: сундуки собираются, пока открыт канал Twitch"
+  },
+  "pop_status_off": {
+    "message": "Приостановлено: сундуки не нажимаются"
+  },
+  "pop_total_label": {
+    "message": "Собрано"
+  },
+  "pop_points_label": {
+    "message": "Баллы (примерно)"
+  },
+  "pop_points_tip": {
+    "message": "По 50 баллов за сундук. С бонусом подписчика будет больше."
+  },
+  "pop_last": {
+    "message": "Последний: $1 · $2",
+    "description": "$1 is the channel name, $2 is a time like \"5 minutes ago\"."
+  },
+  "pop_unknown_channel": {
+    "message": "неизвестный канал"
+  },
+  "pop_no_claims": {
+    "message": "Пока ничего. Побудьте на канале, и сундук соберётся, как только появится."
+  },
+  "pop_since": {
+    "message": "С $1",
+    "description": "$1 is a date."
+  },
+  "pop_tab_title": {
+    "message": "Эта вкладка"
+  },
+  "pop_tab_channel": {
+    "message": "Канал"
+  },
+  "pop_tab_time": {
+    "message": "Время на канале"
+  },
+  "pop_tab_summary": {
+    "message": "Блок баллов"
+  },
+  "pop_tab_bonus": {
+    "message": "Сундук"
+  },
+  "pop_tab_not_running": {
+    "message": "В этой вкладке не работает. Если это вкладка Twitch, обновите её. Вкладки, открытые до установки или обновления расширения, нужно обновить."
+  },
+  "pop_tab_not_channel": {
+    "message": "Это не страница канала."
+  },
+  "pop_time_under_minute": {
+    "message": "Меньше минуты"
+  },
+  "pop_summary_found": {
+    "message": "Найден"
+  },
+  "pop_summary_missing": {
+    "message": "Не найден: проверьте, что вы вошли в аккаунт и чат не свёрнут"
+  },
+  "pop_bonus_paused": {
+    "message": "Приостановлено"
+  },
+  "pop_bonus_claiming": {
+    "message": "Сундук найден, собираю…"
+  },
+  "pop_bonus_found": {
+    "message": "Сундук найден"
+  },
+  "pop_bonus_waiting": {
+    "message": "Ещё нет (примерно раз в 15 минут на одном канале)"
+  },
+  "pop_channels_title": {
+    "message": "По каналам"
+  },
+  "pop_no_data": {
+    "message": "Нет данных"
+  },
+  "pop_reset": {
+    "message": "Сбросить"
+  },
+  "pop_reset_confirm": {
+    "message": "Нажмите ещё раз"
+  },
+  "pop_settings": {
+    "message": "Настройки"
+  },
+  "pop_version": {
+    "message": "Версия $1"
+  },
+  "pop_update_available": {
+    "message": "Доступна версия $1. Нажмите, чтобы узнать, как обновить."
+  },
+  "time_just_now": {
+    "message": "только что"
+  },
+  "opt_title": {
+    "message": "Настройки"
+  },
+  "opt_lang_title": {
+    "message": "Язык"
+  },
+  "opt_lang_auto": {
+    "message": "Как в браузере"
+  },
+  "opt_update_title": {
+    "message": "Обновления"
+  },
+  "opt_channel_github": {
+    "message": "Версия с GitHub",
+    "description": "How the extension was installed: downloaded from GitHub Releases."
+  },
+  "opt_channel_firefox": {
+    "message": "Временное дополнение Firefox"
+  },
+  "opt_channel_dev": {
+    "message": "Версия для разработки"
+  },
+  "opt_channel_store": {
+    "message": "Версия из магазина"
+  },
+  "opt_update_check_now": {
+    "message": "Проверить"
+  },
+  "opt_update_checking": {
+    "message": "Проверка…"
+  },
+  "opt_update_never": {
+    "message": "Ещё не проверялось"
+  },
+  "opt_update_checked_at": {
+    "message": "Последняя проверка: $1",
+    "description": "$1 is a date and time."
+  },
+  "opt_update_latest": {
+    "message": "У вас последняя версия"
+  },
+  "opt_update_available": {
+    "message": "Доступна версия $1"
+  },
+  "opt_update_auto": {
+    "message": "Проверять каждый день"
+  },
+  "opt_update_manual_note": {
+    "message": "Эта версия не проверяет обновления сама. Нажмите «Проверить»."
+  },
+  "opt_update_store_note": {
+    "message": "Эту версию обновляет магазин."
+  },
+  "opt_update_download": {
+    "message": "Скачать"
+  },
+  "opt_update_release_page": {
+    "message": "Что нового"
+  },
+  "opt_update_steps_chromium": {
+    "message": "Распакуйте архив, нажмите «Загрузить распакованное расширение» на странице расширений и выберите эту папку. Статистика сохранится."
+  },
+  "opt_update_steps_firefox": {
+    "message": "Откройте about:debugging#/runtime/this-firefox, нажмите «Загрузить временное дополнение…» и выберите скачанный zip."
+  },
+  "opt_update_open_extensions": {
+    "message": "Открыть страницу расширений"
+  },
+  "opt_changelog_title": {
+    "message": "Что нового"
+  },
+  "opt_github": {
+    "message": "Проект на GitHub"
+  },
+  "upd_err_bad_reply": {
+    "message": "Не удалось разобрать ответ GitHub. Попробуйте позже."
+  },
+  "upd_err_offline": {
+    "message": "Не удалось подключиться к GitHub. Проверьте сеть."
+  },
+  "upd_err_busy": {
+    "message": "GitHub временно ограничивает запросы. Попробуйте позже."
+  },
+  "upd_err_http": {
+    "message": "GitHub вернул ошибку ($1).",
+    "description": "$1 is an HTTP status code like 500."
+  },
+  "pop_time_minutes_one": {
+    "message": "Примерно $1 минута"
+  },
+  "pop_time_minutes_few": {
+    "message": "Примерно $1 минуты"
+  },
+  "pop_time_minutes_many": {
+    "message": "Примерно $1 минут"
+  },
+  "pop_time_minutes_other": {
+    "message": "Примерно $1 минуты"
+  },
+  "pop_bonus_retry_one": {
+    "message": "Нет реакции, повтор через $1 секунду"
+  },
+  "pop_bonus_retry_few": {
+    "message": "Нет реакции, повтор через $1 секунды"
+  },
+  "pop_bonus_retry_many": {
+    "message": "Нет реакции, повтор через $1 секунд"
+  },
+  "pop_bonus_retry_other": {
+    "message": "Нет реакции, повтор через $1 секунды"
+  },
+  "pop_count_one": {
+    "message": "$1 раз"
+  },
+  "pop_count_few": {
+    "message": "$1 раза"
+  },
+  "pop_count_many": {
+    "message": "$1 раз"
+  },
+  "pop_count_other": {
+    "message": "$1 раза"
+  },
+  "time_minutes_ago_one": {
+    "message": "$1 минуту назад"
+  },
+  "time_minutes_ago_few": {
+    "message": "$1 минуты назад"
+  },
+  "time_minutes_ago_many": {
+    "message": "$1 минут назад"
+  },
+  "time_minutes_ago_other": {
+    "message": "$1 минуты назад"
+  },
+  "time_hours_ago_one": {
+    "message": "$1 час назад"
+  },
+  "time_hours_ago_few": {
+    "message": "$1 часа назад"
+  },
+  "time_hours_ago_many": {
+    "message": "$1 часов назад"
+  },
+  "time_hours_ago_other": {
+    "message": "$1 часа назад"
+  }
+}

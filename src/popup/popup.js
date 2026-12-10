@@ -1,132 +1,150 @@
-// 工具列彈出視窗：開關自動領取、顯示領取統計。
-const POINTS_PER_CLAIM = 50;
-const CHANNEL_LIMIT = 8;
+'use strict';
+// 工具列彈出視窗：開關自動領取、顯示領取統計和目前分頁的狀況。
+(() => {
+  const { t, tn, formatLang, formatNumber } = TBC.i18n;
+  const POINTS_PER_CLAIM = 50;
+  const CHANNEL_LIMIT = 8;
 
-const $ = (id) => document.getElementById(id);
+  const $ = (id) => document.getElementById(id);
 
-function timeAgo(ts) {
-  const sec = Math.round((Date.now() - ts) / 1000);
-  if (sec < 60) return '剛剛';
-  if (sec < 3600) return `${Math.floor(sec / 60)} 分鐘前`;
-  if (sec < 86400) return `${Math.floor(sec / 3600)} 小時前`;
-  return new Date(ts).toLocaleString('zh-TW', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
-}
-
-function renderEnabled(enabled) {
-  $('enabled').checked = enabled;
-  const status = $('status');
-  status.textContent = enabled ? '運作中：開著 Twitch 實況台就會自動領取寶箱' : '已暫停，不會自動點擊寶箱';
-  status.classList.toggle('on', enabled);
-}
-
-function renderStats(stats = {}) {
-  const total = stats.total || 0;
-  $('total').textContent = total.toLocaleString('zh-TW');
-  $('points').textContent = (total * POINTS_PER_CLAIM).toLocaleString('zh-TW');
-  $('last').textContent = stats.lastClaimAt
-    ? `最近一次：${stats.lastChannel || '未知實況台'}・${timeAgo(stats.lastClaimAt)}`
-    : '還沒有領取紀錄。到實況台待一陣子，寶箱出現就會自動領取。';
-  $('since').textContent = stats.since
-    ? `自 ${new Date(stats.since).toLocaleDateString('zh-TW')} 起統計`
-    : '';
-
-  const list = $('channels');
-  list.replaceChildren();
-  const entries = Object.entries(stats.channels || {}).sort((a, b) => b[1] - a[1]).slice(0, CHANNEL_LIMIT);
-  if (!entries.length) {
-    const li = document.createElement('li');
-    li.className = 'muted';
-    li.textContent = '尚無資料';
-    list.append(li);
-    return;
+  function timeAgo(ts) {
+    const sec = Math.round((Date.now() - ts) / 1000);
+    if (sec < 60) return t('time_just_now');
+    if (sec < 3600) return tn('time_minutes_ago', Math.floor(sec / 60));
+    if (sec < 86400) return tn('time_hours_ago', Math.floor(sec / 3600));
+    return new Date(ts).toLocaleString(formatLang(), { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
   }
-  for (const [channel, count] of entries) {
-    const li = document.createElement('li');
-    const link = document.createElement('a');
-    link.href = `https://www.twitch.tv/${encodeURIComponent(channel)}`;
-    link.target = '_blank';
-    link.textContent = channel;
-    const num = document.createElement('span');
-    num.className = 'count';
-    num.textContent = `${count} 次`;
-    li.append(link, num);
-    list.append(li);
+
+  function renderEnabled(enabled) {
+    $('enabled').checked = enabled;
+    const status = $('status');
+    status.textContent = enabled ? t('pop_status_on') : t('pop_status_off');
+    status.classList.toggle('on', enabled);
   }
-}
 
-function setLine(id, text, tone = '') {
-  const el = $(id);
-  el.textContent = text;
-  el.className = tone;
-}
+  function renderStats(stats = {}) {
+    const total = stats.total || 0;
+    $('total').textContent = formatNumber(total);
+    $('points').textContent = formatNumber(total * POINTS_PER_CLAIM);
+    $('last').textContent = stats.lastClaimAt ? t('pop_last', stats.lastChannel || t('pop_unknown_channel'), timeAgo(stats.lastClaimAt)) : t('pop_no_claims');
+    $('since').textContent = stats.since ? t('pop_since', new Date(stats.since).toLocaleDateString(formatLang())) : '';
 
-// 問目前分頁的內容腳本狀況；沒有回應代表不是 Twitch，或分頁在安裝前就開著還沒重新整理。
-async function renderTab() {
-  let status = null;
-  try {
-    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-    if (tab) status = await chrome.tabs.sendMessage(tab.id, { type: 'status' });
-  } catch {
-    // 這個分頁沒有執行內容腳本
+    const list = $('channels');
+    list.replaceChildren();
+    const entries = Object.entries(stats.channels || {})
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, CHANNEL_LIMIT);
+    if (!entries.length) {
+      const li = document.createElement('li');
+      li.className = 'muted';
+      li.textContent = t('pop_no_data');
+      list.append(li);
+      return;
+    }
+    for (const [channel, count] of entries) {
+      const li = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = `https://www.twitch.tv/${encodeURIComponent(channel)}`;
+      link.target = '_blank';
+      link.textContent = channel;
+      const num = document.createElement('span');
+      num.className = 'count';
+      num.textContent = tn('pop_count', count);
+      li.append(link, num);
+      list.append(li);
+    }
   }
-  const ready = Boolean(status && status.channel);
-  $('tab-message').hidden = ready;
-  $('tab-info').hidden = !ready;
-  if (!status) {
-    $('tab-message').textContent = '這個分頁沒有在執行。如果是 Twitch 分頁，請重新整理頁面（安裝或更新擴充功能前就開著的分頁都要重新整理）。';
-    return;
+
+  function setLine(id, text, tone = '') {
+    const el = $(id);
+    el.textContent = text;
+    el.className = tone;
   }
-  if (!status.channel) {
-    $('tab-message').textContent = '目前不在實況台頁面。';
-    return;
+
+  // 問目前分頁的內容腳本狀況；沒有回應代表不是 Twitch，或分頁在安裝前就開著還沒重新整理。
+  async function renderTab() {
+    let status = null;
+    try {
+      const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+      if (tab) status = await chrome.tabs.sendMessage(tab.id, { type: 'status' });
+    } catch {
+      // 這個分頁沒有執行內容腳本，下面會顯示「沒有在執行」
+    }
+    const ready = Boolean(status && status.channel);
+    $('tab-message').hidden = ready;
+    $('tab-info').hidden = !ready;
+    if (!status) {
+      $('tab-message').textContent = t('pop_tab_not_running');
+      return;
+    }
+    if (!status.channel) {
+      $('tab-message').textContent = t('pop_tab_not_channel');
+      return;
+    }
+    const minutes = Math.floor((Date.now() - status.watchingSince) / 60000);
+    setLine('tab-channel', status.channel);
+    setLine('tab-time', minutes < 1 ? t('pop_time_under_minute') : tn('pop_time_minutes', minutes));
+    if (status.hasSummary) setLine('tab-summary', t('pop_summary_found'), 'ok');
+    else setLine('tab-summary', t('pop_summary_missing'), 'warn');
+    if (!status.enabled) setLine('tab-bonus', t('pop_bonus_paused'), 'warn');
+    else if (status.busy) setLine('tab-bonus', t('pop_bonus_claiming'), 'ok');
+    else if (status.retryIn > 0) setLine('tab-bonus', tn('pop_bonus_retry', Math.ceil(status.retryIn / 1000)), 'warn');
+    else if (status.hasBonus) setLine('tab-bonus', t('pop_bonus_found'), 'ok');
+    else setLine('tab-bonus', t('pop_bonus_waiting'));
   }
-  const minutes = Math.floor((Date.now() - status.watchingSince) / 60000);
-  setLine('tab-channel', status.channel);
-  setLine('tab-time', minutes < 1 ? '不到 1 分鐘' : `約 ${minutes} 分鐘`);
-  if (status.hasSummary) setLine('tab-summary', '找到了', 'ok');
-  else setLine('tab-summary', '找不到：請確認已登入，且聊天室沒有收起來', 'warn');
-  if (!status.enabled) setLine('tab-bonus', '已暫停', 'warn');
-  else if (status.busy) setLine('tab-bonus', '偵測到寶箱，領取中…', 'ok');
-  else if (status.retryIn > 0) setLine('tab-bonus', `點了沒反應，${Math.ceil(status.retryIn / 1000)} 秒後重試`, 'warn');
-  else if (status.hasBonus) setLine('tab-bonus', '偵測到寶箱', 'ok');
-  else setLine('tab-bonus', '還沒出現（同一台約每 15 分鐘一次）');
-}
 
-async function load() {
-  const { enabled, stats } = await chrome.storage.local.get(['enabled', 'stats']);
-  renderEnabled(enabled !== false);
-  renderStats(stats);
-}
-
-$('enabled').addEventListener('change', (e) => {
-  chrome.storage.local.set({ enabled: e.target.checked });
-});
-
-// 重設要按兩次，避免不小心清掉統計。
-let resetTimer = null;
-$('reset').addEventListener('click', async (e) => {
-  const btn = e.currentTarget;
-  if (!btn.classList.contains('confirm')) {
-    btn.classList.add('confirm');
-    btn.textContent = '再按一次確認';
-    resetTimer = setTimeout(() => {
-      btn.classList.remove('confirm');
-      btn.textContent = '重設統計';
-    }, 3000);
-    return;
+  // 背景程式查到有新版時，上方多一行提示
+  function renderUpdate(updateInfo) {
+    const latest = updateInfo && updateInfo.latest;
+    const current = chrome.runtime.getManifest().version;
+    const available = Boolean(latest && TBC.update.compareVersions(latest.version, current) > 0);
+    $('update').hidden = !available;
+    if (available) $('update').textContent = t('pop_update_available', latest.version);
   }
-  clearTimeout(resetTimer);
-  btn.classList.remove('confirm');
-  btn.textContent = '重設統計';
-  await chrome.storage.local.remove(['stats', 'history']);
-});
 
-chrome.storage.onChanged.addListener((changes, area) => {
-  if (area !== 'local') return;
-  if (changes.enabled) renderEnabled(changes.enabled.newValue !== false);
-  if (changes.stats) renderStats(changes.stats.newValue);
-});
+  async function load() {
+    const { enabled, stats, updateInfo } = await chrome.storage.local.get(['enabled', 'stats', 'updateInfo']);
+    renderEnabled(enabled !== false);
+    renderStats(stats);
+    renderUpdate(updateInfo);
+  }
 
-load();
-renderTab();
-setInterval(renderTab, 2000);
+  $('enabled').addEventListener('change', (e) => {
+    chrome.storage.local.set({ enabled: e.target.checked });
+  });
+
+  // 重設要按兩次，避免不小心清掉統計。
+  let resetTimer = null;
+  $('reset').addEventListener('click', async (e) => {
+    const btn = e.currentTarget;
+    if (!btn.classList.contains('confirm')) {
+      btn.classList.add('confirm');
+      btn.textContent = t('pop_reset_confirm');
+      resetTimer = setTimeout(() => {
+        btn.classList.remove('confirm');
+        btn.textContent = t('pop_reset');
+      }, 3000);
+      return;
+    }
+    clearTimeout(resetTimer);
+    btn.classList.remove('confirm');
+    btn.textContent = t('pop_reset');
+    await chrome.storage.local.remove(['stats', 'history']);
+  });
+
+  const openSettings = () => chrome.runtime.openOptionsPage();
+  $('settings').addEventListener('click', openSettings);
+  $('update').addEventListener('click', openSettings);
+  $('version').textContent = t('pop_version', chrome.runtime.getManifest().version);
+
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area !== 'local') return;
+    if (changes.enabled) renderEnabled(changes.enabled.newValue !== false);
+    if (changes.stats) renderStats(changes.stats.newValue);
+    if (changes.updateInfo) renderUpdate(changes.updateInfo.newValue);
+  });
+
+  load();
+  renderTab();
+  setInterval(renderTab, 2000);
+})();

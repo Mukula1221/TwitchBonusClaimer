@@ -1,0 +1,238 @@
+{
+  "locale_code": {
+    "message": "en"
+  },
+  "lang_tag": {
+    "message": "en"
+  },
+  "ext_name": {
+    "message": "Twitch Bonus Claimer"
+  },
+  "ext_short_name": {
+    "message": "Bonus Claimer"
+  },
+  "ext_description": {
+    "message": "Automatically finds and clicks the bonus chest on Twitch channels to collect channel points.",
+    "description": "Store and extensions-page description."
+  },
+  "pop_toggle_title": {
+    "message": "Turn auto-claim on or off",
+    "description": "Tooltip of the on/off switch in the popup header."
+  },
+  "pop_toggle_label": {
+    "message": "Auto-claim bonus chests",
+    "description": "Screen reader label of the on/off switch."
+  },
+  "pop_status_on": {
+    "message": "On: bonus chests are claimed while a Twitch channel is open"
+  },
+  "pop_status_off": {
+    "message": "Paused: bonus chests won’t be clicked"
+  },
+  "pop_total_label": {
+    "message": "Claimed"
+  },
+  "pop_points_label": {
+    "message": "Points (approx.)"
+  },
+  "pop_points_tip": {
+    "message": "Estimated at 50 points per claim. Subscriber bonuses give more."
+  },
+  "pop_last": {
+    "message": "Last: $1 · $2",
+    "description": "$1 is the channel name, $2 is a time like \"5 minutes ago\"."
+  },
+  "pop_unknown_channel": {
+    "message": "unknown channel"
+  },
+  "pop_no_claims": {
+    "message": "Nothing claimed yet. Stay on a channel for a while and the chest will be claimed when it appears."
+  },
+  "pop_since": {
+    "message": "Since $1",
+    "description": "$1 is a date."
+  },
+  "pop_tab_title": {
+    "message": "This tab"
+  },
+  "pop_tab_channel": {
+    "message": "Channel"
+  },
+  "pop_tab_time": {
+    "message": "Time here"
+  },
+  "pop_tab_summary": {
+    "message": "Points area"
+  },
+  "pop_tab_bonus": {
+    "message": "Bonus chest"
+  },
+  "pop_tab_not_running": {
+    "message": "Not running in this tab. If this is a Twitch tab, reload it. Tabs opened before the extension was installed or updated need a reload."
+  },
+  "pop_tab_not_channel": {
+    "message": "Not on a channel page."
+  },
+  "pop_time_under_minute": {
+    "message": "Less than a minute"
+  },
+  "pop_summary_found": {
+    "message": "Found"
+  },
+  "pop_summary_missing": {
+    "message": "Not found: make sure you’re signed in and the chat isn’t collapsed"
+  },
+  "pop_bonus_paused": {
+    "message": "Paused"
+  },
+  "pop_bonus_claiming": {
+    "message": "Chest found, claiming…"
+  },
+  "pop_bonus_found": {
+    "message": "Chest found"
+  },
+  "pop_bonus_waiting": {
+    "message": "Not yet (about every 15 minutes on the same channel)"
+  },
+  "pop_channels_title": {
+    "message": "By channel"
+  },
+  "pop_no_data": {
+    "message": "No data yet"
+  },
+  "pop_reset": {
+    "message": "Reset stats"
+  },
+  "pop_reset_confirm": {
+    "message": "Click again to confirm"
+  },
+  "pop_settings": {
+    "message": "Settings"
+  },
+  "pop_version": {
+    "message": "Version $1"
+  },
+  "pop_update_available": {
+    "message": "Version $1 is available. Click to see how to update."
+  },
+  "time_just_now": {
+    "message": "just now"
+  },
+  "opt_title": {
+    "message": "Settings"
+  },
+  "opt_lang_title": {
+    "message": "Language"
+  },
+  "opt_lang_auto": {
+    "message": "Same as browser"
+  },
+  "opt_update_title": {
+    "message": "Updates"
+  },
+  "opt_channel_github": {
+    "message": "GitHub release",
+    "description": "How the extension was installed: downloaded from GitHub Releases."
+  },
+  "opt_channel_firefox": {
+    "message": "Firefox temporary add-on"
+  },
+  "opt_channel_dev": {
+    "message": "Development"
+  },
+  "opt_channel_store": {
+    "message": "Store"
+  },
+  "opt_update_check_now": {
+    "message": "Check now"
+  },
+  "opt_update_checking": {
+    "message": "Checking…"
+  },
+  "opt_update_never": {
+    "message": "Not checked yet"
+  },
+  "opt_update_checked_at": {
+    "message": "Last checked: $1",
+    "description": "$1 is a date and time."
+  },
+  "opt_update_latest": {
+    "message": "You’re up to date"
+  },
+  "opt_update_available": {
+    "message": "Version $1 is available"
+  },
+  "opt_update_auto": {
+    "message": "Check every day"
+  },
+  "opt_update_manual_note": {
+    "message": "This version doesn’t check automatically. Use “Check now”."
+  },
+  "opt_update_store_note": {
+    "message": "The store keeps this version up to date."
+  },
+  "opt_update_download": {
+    "message": "Download"
+  },
+  "opt_update_release_page": {
+    "message": "Release notes"
+  },
+  "opt_update_steps_chromium": {
+    "message": "Unzip the download, then click “Load unpacked” on the extensions page and pick that folder. Your stats stay."
+  },
+  "opt_update_steps_firefox": {
+    "message": "Open about:debugging#/runtime/this-firefox, click “Load Temporary Add-on…”, and choose the downloaded zip."
+  },
+  "opt_update_open_extensions": {
+    "message": "Open extensions page"
+  },
+  "opt_changelog_title": {
+    "message": "What’s new"
+  },
+  "opt_github": {
+    "message": "Project on GitHub"
+  },
+  "upd_err_bad_reply": {
+    "message": "Couldn’t read GitHub’s reply. Try again later."
+  },
+  "upd_err_offline": {
+    "message": "Couldn’t reach GitHub. Check your connection."
+  },
+  "upd_err_busy": {
+    "message": "GitHub is limiting requests right now. Try again in a while."
+  },
+  "upd_err_http": {
+    "message": "GitHub returned an error ($1).",
+    "description": "$1 is an HTTP status code like 500."
+  },
+  "pop_time_minutes_one": {
+    "message": "About $1 minute"
+  },
+  "pop_time_minutes_other": {
+    "message": "About $1 minutes"
+  },
+  "pop_bonus_retry_one": {
+    "message": "No response, retrying in $1 second"
+  },
+  "pop_bonus_retry_other": {
+    "message": "No response, retrying in $1 seconds"
+  },
+  "pop_count_one": {
+    "message": "$1 time"
+  },
+  "pop_count_other": {
+    "message": "$1 times"
+  },
+  "time_minutes_ago_one": {
+    "message": "$1 minute ago"
+  },
+  "time_minutes_ago_other": {
+    "message": "$1 minutes ago"
+  },
+  "time_hours_ago_one": {
+    "message": "$1 hour ago"
+  },
+  "time_hours_ago_other": {
+    "message": "$1 hours ago"
+  }
+}

@@ -1,0 +1,238 @@
+{
+  "locale_code": {
+    "message": "zh_CN"
+  },
+  "lang_tag": {
+    "message": "zh-Hans-CN"
+  },
+  "ext_name": {
+    "message": "Twitch 宝箱自动领取"
+  },
+  "ext_short_name": {
+    "message": "宝箱领取"
+  },
+  "ext_description": {
+    "message": "在 Twitch 直播间自动检测并点击“额外奖励”宝箱，领取频道积分。",
+    "description": "Store and extensions-page description."
+  },
+  "pop_toggle_title": {
+    "message": "开启或暂停自动领取",
+    "description": "Tooltip of the on/off switch in the popup header."
+  },
+  "pop_toggle_label": {
+    "message": "自动领取宝箱",
+    "description": "Screen reader label of the on/off switch."
+  },
+  "pop_status_on": {
+    "message": "运行中：打开 Twitch 直播间就会自动领取宝箱"
+  },
+  "pop_status_off": {
+    "message": "已暂停，不会自动点击宝箱"
+  },
+  "pop_total_label": {
+    "message": "已领取次数"
+  },
+  "pop_points_label": {
+    "message": "约得积分"
+  },
+  "pop_points_tip": {
+    "message": "按每次 50 积分估算；有订阅加成时实际会更多"
+  },
+  "pop_last": {
+    "message": "最近一次：$1・$2",
+    "description": "$1 is the channel name, $2 is a time like \"5 minutes ago\"."
+  },
+  "pop_unknown_channel": {
+    "message": "未知直播间"
+  },
+  "pop_no_claims": {
+    "message": "还没有领取记录。在直播间待一会儿，宝箱出现就会自动领取。"
+  },
+  "pop_since": {
+    "message": "自 $1 起统计",
+    "description": "$1 is a date."
+  },
+  "pop_tab_title": {
+    "message": "当前标签页"
+  },
+  "pop_tab_channel": {
+    "message": "直播间"
+  },
+  "pop_tab_time": {
+    "message": "停留时间"
+  },
+  "pop_tab_summary": {
+    "message": "积分区块"
+  },
+  "pop_tab_bonus": {
+    "message": "宝箱"
+  },
+  "pop_tab_not_running": {
+    "message": "这个标签页没有在运行。如果是 Twitch 标签页，请刷新页面（安装或更新扩展前就打开的标签页都要刷新）。"
+  },
+  "pop_tab_not_channel": {
+    "message": "当前不在直播间页面。"
+  },
+  "pop_time_under_minute": {
+    "message": "不到 1 分钟"
+  },
+  "pop_summary_found": {
+    "message": "找到了"
+  },
+  "pop_summary_missing": {
+    "message": "找不到：请确认已登录，且聊天室没有收起"
+  },
+  "pop_bonus_paused": {
+    "message": "已暂停"
+  },
+  "pop_bonus_claiming": {
+    "message": "检测到宝箱，领取中…"
+  },
+  "pop_bonus_found": {
+    "message": "检测到宝箱"
+  },
+  "pop_bonus_waiting": {
+    "message": "还没出现（同一个直播间约每 15 分钟一次）"
+  },
+  "pop_channels_title": {
+    "message": "各直播间"
+  },
+  "pop_no_data": {
+    "message": "暂无数据"
+  },
+  "pop_reset": {
+    "message": "重置统计"
+  },
+  "pop_reset_confirm": {
+    "message": "再按一次确认"
+  },
+  "pop_settings": {
+    "message": "设置"
+  },
+  "pop_version": {
+    "message": "版本 $1"
+  },
+  "pop_update_available": {
+    "message": "有新版本 $1，点这里查看如何更新"
+  },
+  "time_just_now": {
+    "message": "刚刚"
+  },
+  "opt_title": {
+    "message": "设置"
+  },
+  "opt_lang_title": {
+    "message": "语言"
+  },
+  "opt_lang_auto": {
+    "message": "跟随浏览器"
+  },
+  "opt_update_title": {
+    "message": "检查新版本"
+  },
+  "opt_channel_github": {
+    "message": "GitHub 版",
+    "description": "How the extension was installed: downloaded from GitHub Releases."
+  },
+  "opt_channel_firefox": {
+    "message": "Firefox 临时载入"
+  },
+  "opt_channel_dev": {
+    "message": "开发版"
+  },
+  "opt_channel_store": {
+    "message": "商店版"
+  },
+  "opt_update_check_now": {
+    "message": "立即检查"
+  },
+  "opt_update_checking": {
+    "message": "检查中…"
+  },
+  "opt_update_never": {
+    "message": "还没检查过"
+  },
+  "opt_update_checked_at": {
+    "message": "上次检查：$1",
+    "description": "$1 is a date and time."
+  },
+  "opt_update_latest": {
+    "message": "已经是最新版本"
+  },
+  "opt_update_available": {
+    "message": "有新版本 $1"
+  },
+  "opt_update_auto": {
+    "message": "每天自动检查"
+  },
+  "opt_update_manual_note": {
+    "message": "这个版本不会自动检查，需要点“立即检查”。"
+  },
+  "opt_update_store_note": {
+    "message": "从商店安装的版本由商店自动更新。"
+  },
+  "opt_update_download": {
+    "message": "下载新版本"
+  },
+  "opt_update_release_page": {
+    "message": "查看这个版本的说明"
+  },
+  "opt_update_steps_chromium": {
+    "message": "解压下载的 zip，在扩展管理页点“加载已解压的扩展程序”选择那个文件夹。统计会保留。"
+  },
+  "opt_update_steps_firefox": {
+    "message": "打开 about:debugging#/runtime/this-firefox，点“临时载入附加组件”，选择下载的 zip。"
+  },
+  "opt_update_open_extensions": {
+    "message": "打开扩展管理页"
+  },
+  "opt_changelog_title": {
+    "message": "版本记录"
+  },
+  "opt_github": {
+    "message": "GitHub 上的项目"
+  },
+  "upd_err_bad_reply": {
+    "message": "GitHub 的回应无法识别，请稍后再试。"
+  },
+  "upd_err_offline": {
+    "message": "无法连接 GitHub，请检查网络。"
+  },
+  "upd_err_busy": {
+    "message": "GitHub 暂时拒绝查询，请过一会儿再试。"
+  },
+  "upd_err_http": {
+    "message": "GitHub 返回错误（$1）。",
+    "description": "$1 is an HTTP status code like 500."
+  },
+  "pop_time_minutes_one": {
+    "message": "约 $1 分钟"
+  },
+  "pop_time_minutes_other": {
+    "message": "约 $1 分钟"
+  },
+  "pop_bonus_retry_one": {
+    "message": "点了没反应，$1 秒后重试"
+  },
+  "pop_bonus_retry_other": {
+    "message": "点了没反应，$1 秒后重试"
+  },
+  "pop_count_one": {
+    "message": "$1 次"
+  },
+  "pop_count_other": {
+    "message": "$1 次"
+  },
+  "time_minutes_ago_one": {
+    "message": "$1 分钟前"
+  },
+  "time_minutes_ago_other": {
+    "message": "$1 分钟前"
+  },
+  "time_hours_ago_one": {
+    "message": "$1 小时前"
+  },
+  "time_hours_ago_other": {
+    "message": "$1 小时前"
+  }
+}
