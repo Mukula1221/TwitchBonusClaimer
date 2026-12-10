@@ -1,0 +1,13 @@
+{
+  "minimum_chrome_version": null,
+  "incognito": "not_allowed",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "{d3ad9772-dbcc-4e7a-8dcc-b3e3e6b0ff5f}",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  }
+}

@@ -7,7 +7,7 @@
   // 寶箱圖示的 class，不受介面語言影響，是主要的判斷依據。
   const BONUS_ICON_SELECTOR = '.claimable-bonus__icon';
   // 備用判斷：按鈕的 aria-label 會隨介面語言改變，只在點數區塊內比對，避免誤點其他按鈕。
-  const BONUS_LABELS = ['Claim Bonus', '領取', '领取'];
+  const BONUS_LABELS = ['Claim Bonus', '領取', '领取']; // i18n-ignore：比對 Twitch 網頁上的按鈕文字
 
   const CLICK_DELAY_MIN = 800; // 看到寶箱後隨機等一下再點，比較像真人
   const CLICK_DELAY_MAX = 2500;
@@ -26,7 +26,7 @@
   let watchingSince = Date.now();
 
   function log(...args) {
-    console.debug('[Twitch 寶箱自動領取]', ...args);
+    console.debug('[Twitch 寶箱自動領取]', ...args); // i18n-ignore：給開發者看的
   }
 
   // 擴充功能被重新載入或移除後，舊的內容腳本還留在頁面上，這時呼叫 chrome.* 會丟錯。
@@ -67,7 +67,7 @@
   function trackChannel() {
     const channel = currentChannel();
     if (channel === watching) return;
-    log('切換實況台', watching || '（無）', '→', channel || '（無）');
+    log('切換實況台', watching || '（無）', '→', channel || '（無）'); // i18n-ignore：給開發者看的
     watching = channel;
     watchingSince = Date.now();
     retryAt = 0;
@@ -113,16 +113,16 @@
       if (!enabled || !isVisible(btn)) return;
       const channel = currentChannel();
       btn.click();
-      log('點擊寶箱', channel);
+      log('點擊寶箱', channel); // i18n-ignore：給開發者看的
       if (await waitUntilGone(btn)) {
-        log('領取成功', channel);
+        log('領取成功', channel); // i18n-ignore：給開發者看的
         await recordClaim(channel);
       } else {
-        log('寶箱還在，稍後再試');
+        log('寶箱還在，稍後再試'); // i18n-ignore：給開發者看的
         retryAt = Date.now() + RETRY_AFTER_FAIL;
       }
     } catch (err) {
-      log('領取時發生錯誤', err);
+      log('領取時發生錯誤', err); // i18n-ignore：給開發者看的
     } finally {
       busy = false;
       queueCheck();
