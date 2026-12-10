@@ -1,0 +1,37 @@
+body { margin: 0; font-size: 14px; line-height: 1.6; }
+main { max-width: 640px; margin: 0 auto; padding: 24px 20px 40px; }
+h1 { margin: 0 0 16px; font-size: 20px; }
+h2 { margin: 0 0 10px; font-size: 15px; }
+h3 { margin: 14px 0 4px; font-size: 14px; }
+a { color: var(--accent); }
+
+.card {
+  margin-bottom: 14px;
+  padding: 14px 16px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.grow { flex: 1; min-width: 0; }
+.tag { padding: 1px 8px; border: 1px solid var(--border); border-radius: 999px; color: var(--muted); font-size: 12px; }
+
+select {
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--fg);
+  font: inherit;
+}
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+
+#updateState.available { color: var(--ok); font-weight: 600; }
+#updateState.failed { color: var(--warn); }
+.get { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+.get p { margin: 8px 0; }
+.check { display: flex; align-items: center; gap: 6px; margin-top: 12px; }
+
+#changelog ul { margin: 0; padding-left: 20px; }
+#changelog .date { color: var(--muted); font-size: 12px; font-weight: 400; margin-left: 8px; }
+#changelog .notes { color: var(--warn); }

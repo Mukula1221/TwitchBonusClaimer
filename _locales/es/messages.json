@@ -1,0 +1,253 @@
+{
+  "locale_code": {
+    "message": "es"
+  },
+  "lang_tag": {
+    "message": "es"
+  },
+  "ext_name": {
+    "message": "Twitch Bonus Claimer"
+  },
+  "ext_short_name": {
+    "message": "Bonus Claimer"
+  },
+  "ext_description": {
+    "message": "Encuentra y pulsa automáticamente el cofre de bonificación en los canales de Twitch para conseguir puntos del canal.",
+    "description": "Store and extensions-page description."
+  },
+  "pop_toggle_title": {
+    "message": "Activar o pausar la recogida automática",
+    "description": "Tooltip of the on/off switch in the popup header."
+  },
+  "pop_toggle_label": {
+    "message": "Recoger cofres de bonificación automáticamente",
+    "description": "Screen reader label of the on/off switch."
+  },
+  "pop_status_on": {
+    "message": "Activo: los cofres se recogen mientras haya un canal de Twitch abierto"
+  },
+  "pop_status_off": {
+    "message": "En pausa: no se pulsarán los cofres"
+  },
+  "pop_total_label": {
+    "message": "Recogidos"
+  },
+  "pop_points_label": {
+    "message": "Puntos (aprox.)"
+  },
+  "pop_points_tip": {
+    "message": "Calculado a 50 puntos por cofre. Con bonificación de suscriptor son más."
+  },
+  "pop_last": {
+    "message": "Último: $1 · $2",
+    "description": "$1 is the channel name, $2 is a time like \"5 minutes ago\"."
+  },
+  "pop_unknown_channel": {
+    "message": "canal desconocido"
+  },
+  "pop_no_claims": {
+    "message": "Aún no hay nada. Quédate un rato en un canal y el cofre se recogerá cuando aparezca."
+  },
+  "pop_since": {
+    "message": "Desde el $1",
+    "description": "$1 is a date."
+  },
+  "pop_tab_title": {
+    "message": "Esta pestaña"
+  },
+  "pop_tab_channel": {
+    "message": "Canal"
+  },
+  "pop_tab_time": {
+    "message": "Tiempo aquí"
+  },
+  "pop_tab_summary": {
+    "message": "Zona de puntos"
+  },
+  "pop_tab_bonus": {
+    "message": "Cofre"
+  },
+  "pop_tab_not_running": {
+    "message": "No se está ejecutando en esta pestaña. Si es una pestaña de Twitch, recárgala. Las pestañas abiertas antes de instalar o actualizar la extensión deben recargarse."
+  },
+  "pop_tab_not_channel": {
+    "message": "No estás en la página de un canal."
+  },
+  "pop_time_under_minute": {
+    "message": "Menos de un minuto"
+  },
+  "pop_summary_found": {
+    "message": "Encontrada"
+  },
+  "pop_summary_missing": {
+    "message": "No encontrada: comprueba que has iniciado sesión y que el chat no está contraído"
+  },
+  "pop_bonus_paused": {
+    "message": "En pausa"
+  },
+  "pop_bonus_claiming": {
+    "message": "Cofre encontrado, recogiendo…"
+  },
+  "pop_bonus_found": {
+    "message": "Cofre encontrado"
+  },
+  "pop_bonus_waiting": {
+    "message": "Aún no (cada 15 minutos aprox. en el mismo canal)"
+  },
+  "pop_channels_title": {
+    "message": "Por canal"
+  },
+  "pop_no_data": {
+    "message": "Sin datos"
+  },
+  "pop_reset": {
+    "message": "Restablecer"
+  },
+  "pop_reset_confirm": {
+    "message": "Pulsa otra vez"
+  },
+  "pop_settings": {
+    "message": "Ajustes"
+  },
+  "pop_version": {
+    "message": "Versión $1"
+  },
+  "pop_update_available": {
+    "message": "La versión $1 está disponible. Pulsa para ver cómo actualizar."
+  },
+  "time_just_now": {
+    "message": "ahora mismo"
+  },
+  "opt_title": {
+    "message": "Ajustes"
+  },
+  "opt_lang_title": {
+    "message": "Idioma"
+  },
+  "opt_lang_auto": {
+    "message": "Igual que el navegador"
+  },
+  "opt_update_title": {
+    "message": "Actualizaciones"
+  },
+  "opt_channel_github": {
+    "message": "Versión de GitHub",
+    "description": "How the extension was installed: downloaded from GitHub Releases."
+  },
+  "opt_channel_firefox": {
+    "message": "Complemento temporal de Firefox"
+  },
+  "opt_channel_dev": {
+    "message": "Versión de desarrollo"
+  },
+  "opt_channel_store": {
+    "message": "Versión de la tienda"
+  },
+  "opt_update_check_now": {
+    "message": "Comprobar ahora"
+  },
+  "opt_update_checking": {
+    "message": "Comprobando…"
+  },
+  "opt_update_never": {
+    "message": "Aún no comprobado"
+  },
+  "opt_update_checked_at": {
+    "message": "Última comprobación: $1",
+    "description": "$1 is a date and time."
+  },
+  "opt_update_latest": {
+    "message": "Tienes la última versión"
+  },
+  "opt_update_available": {
+    "message": "La versión $1 está disponible"
+  },
+  "opt_update_auto": {
+    "message": "Comprobar cada día"
+  },
+  "opt_update_manual_note": {
+    "message": "Esta versión no comprueba automáticamente. Usa “Comprobar ahora”."
+  },
+  "opt_update_store_note": {
+    "message": "La tienda mantiene actualizada esta versión."
+  },
+  "opt_update_download": {
+    "message": "Descargar"
+  },
+  "opt_update_release_page": {
+    "message": "Notas de la versión"
+  },
+  "opt_update_steps_chromium": {
+    "message": "Descomprime la descarga, pulsa “Cargar descomprimida” en la página de extensiones y elige esa carpeta. Las estadísticas se conservan."
+  },
+  "opt_update_steps_firefox": {
+    "message": "Abre about:debugging#/runtime/this-firefox, pulsa “Cargar complemento temporal…” y elige el zip descargado."
+  },
+  "opt_update_open_extensions": {
+    "message": "Abrir página de extensiones"
+  },
+  "opt_changelog_title": {
+    "message": "Novedades"
+  },
+  "opt_github": {
+    "message": "Proyecto en GitHub"
+  },
+  "upd_err_bad_reply": {
+    "message": "No se pudo leer la respuesta de GitHub. Inténtalo más tarde."
+  },
+  "upd_err_offline": {
+    "message": "No se pudo conectar con GitHub. Revisa tu conexión."
+  },
+  "upd_err_busy": {
+    "message": "GitHub está limitando las consultas. Inténtalo dentro de un rato."
+  },
+  "upd_err_http": {
+    "message": "GitHub devolvió un error ($1).",
+    "description": "$1 is an HTTP status code like 500."
+  },
+  "pop_time_minutes_one": {
+    "message": "Unos $1 minuto"
+  },
+  "pop_time_minutes_many": {
+    "message": "Unos $1 minutos"
+  },
+  "pop_time_minutes_other": {
+    "message": "Unos $1 minutos"
+  },
+  "pop_bonus_retry_one": {
+    "message": "Sin respuesta, reintentando en $1 segundo"
+  },
+  "pop_bonus_retry_many": {
+    "message": "Sin respuesta, reintentando en $1 segundos"
+  },
+  "pop_bonus_retry_other": {
+    "message": "Sin respuesta, reintentando en $1 segundos"
+  },
+  "pop_count_one": {
+    "message": "$1 vez"
+  },
+  "pop_count_many": {
+    "message": "$1 veces"
+  },
+  "pop_count_other": {
+    "message": "$1 veces"
+  },
+  "time_minutes_ago_one": {
+    "message": "hace $1 minuto"
+  },
+  "time_minutes_ago_many": {
+    "message": "hace $1 minutos"
+  },
+  "time_minutes_ago_other": {
+    "message": "hace $1 minutos"
+  },
+  "time_hours_ago_one": {
+    "message": "hace $1 hora"
+  },
+  "time_hours_ago_many": {
+    "message": "hace $1 horas"
+  },
+  "time_hours_ago_other": {
+    "message": "hace $1 horas"
+  }
+}

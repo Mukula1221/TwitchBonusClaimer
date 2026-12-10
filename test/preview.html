@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <title>畫面預覽</title>
+</head>
+<body>
+  <!--
+    用假資料載入真正的彈出視窗或設定頁，檢查版面用。網址參數：
+      ?page=options   看設定頁，沒給是彈出視窗
+      &lang=en        介面語言，沒給是繁體中文
+      &tab=none       彈出視窗的「這個分頁沒有在執行」
+      &update=1       假裝 GitHub 上有新版 9.9.9
+  -->
+  <script src="/test/chrome-stub.js"></script>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const page = params.get('page') === 'options' ? 'options' : 'popup';
+    const now = Date.now();
+    Object.assign(window.__store, {
+      enabled: true,
+      stats: {
+        total: 37,
+        lastClaimAt: now - 4 * 60 * 1000,
+        lastChannel: 'teststreamer',
+        since: now - 6 * 86400 * 1000,
+        channels: { teststreamer: 21, another_streamer_with_long_name: 11, third: 5, one: 1, two: 2 },
+      },
+    });
+    if (params.get('update')) {
+      const base = 'https://github.com/Mukula1221/TwitchBonusClaimer/releases/';
+      window.__store.updateInfo = {
+        checkedAt: now - 3600 * 1000,
+        errorKey: '',
+        latest: { version: '9.9.9', publishedAt: now, pageUrl: base + 'tag/v9.9.9', zipUrl: base + 'download/v9.9.9/twitch-bonus-claimer-9.9.9.zip' },
+      };
+    }
+    if (page === 'popup' && params.get('tab') !== 'none') {
+      chrome.runtime.onMessage.addListener((msg, sender, send) =>
+        send({ channel: 'otherstreamer', enabled: true, watchingSince: now - 7 * 60 * 1000, hasSummary: true, hasBonus: false, busy: false, retryIn: 0 }),
+      );
+    }
+
+    // 照 html 裡的順序載入樣式和程式，路徑從頁面所在的資料夾算
+    const dir = '/src/' + page + '/';
+    const loadScript = (src) =>
+      new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = src;
+        s.onload = resolve;
+        s.onerror = reject;
+        document.body.append(s);
+      });
+    fetch(dir + page + '.html')
+      .then((r) => r.text())
+      .then(async (html) => {
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        for (const link of doc.querySelectorAll('link[rel="stylesheet"]')) {
+          const el = document.createElement('link');
+          el.rel = 'stylesheet';
+          el.href = new URL(link.getAttribute('href'), location.origin + dir).pathname;
+          document.head.append(el);
+        }
+        const scripts = [...doc.querySelectorAll('script')].map((s) => new URL(s.getAttribute('src'), location.origin + dir).pathname);
+        doc.querySelectorAll('script').forEach((s) => s.remove());
+        document.body.append(...doc.body.childNodes);
+        // 測試頁不是擴充功能的網址，i18n.js 不會自己套用介面文字，載入完先套用再跑畫面的程式
+        for (const src of scripts) {
+          if (src.endsWith('/' + page + '.js')) {
+            document.documentElement.lang = TBC.i18n.uiLang();
+            TBC.i18n.applyI18n();
+          }
+          await loadScript(src);
+        }
+      });
+  </script>
+</body>
+</html>

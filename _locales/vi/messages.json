@@ -1,0 +1,238 @@
+{
+  "locale_code": {
+    "message": "vi"
+  },
+  "lang_tag": {
+    "message": "vi"
+  },
+  "ext_name": {
+    "message": "Twitch Bonus Claimer"
+  },
+  "ext_short_name": {
+    "message": "Bonus Claimer"
+  },
+  "ext_description": {
+    "message": "Tự động tìm và nhấn rương thưởng trên kênh Twitch để nhận điểm kênh.",
+    "description": "Store and extensions-page description."
+  },
+  "pop_toggle_title": {
+    "message": "Bật hoặc tạm dừng tự động nhận",
+    "description": "Tooltip of the on/off switch in the popup header."
+  },
+  "pop_toggle_label": {
+    "message": "Tự động nhận rương thưởng",
+    "description": "Screen reader label of the on/off switch."
+  },
+  "pop_status_on": {
+    "message": "Đang chạy: rương thưởng sẽ được nhận khi kênh Twitch đang mở"
+  },
+  "pop_status_off": {
+    "message": "Đã tạm dừng: sẽ không nhấn rương thưởng"
+  },
+  "pop_total_label": {
+    "message": "Đã nhận"
+  },
+  "pop_points_label": {
+    "message": "Điểm (ước tính)"
+  },
+  "pop_points_tip": {
+    "message": "Ước tính 50 điểm mỗi lần. Có thưởng người đăng ký thì nhiều hơn."
+  },
+  "pop_last": {
+    "message": "Gần nhất: $1 · $2",
+    "description": "$1 is the channel name, $2 is a time like \"5 minutes ago\"."
+  },
+  "pop_unknown_channel": {
+    "message": "kênh không rõ"
+  },
+  "pop_no_claims": {
+    "message": "Chưa nhận lần nào. Ở lại kênh một lúc, rương xuất hiện sẽ được nhận tự động."
+  },
+  "pop_since": {
+    "message": "Từ $1",
+    "description": "$1 is a date."
+  },
+  "pop_tab_title": {
+    "message": "Tab này"
+  },
+  "pop_tab_channel": {
+    "message": "Kênh"
+  },
+  "pop_tab_time": {
+    "message": "Thời gian"
+  },
+  "pop_tab_summary": {
+    "message": "Khu điểm"
+  },
+  "pop_tab_bonus": {
+    "message": "Rương"
+  },
+  "pop_tab_not_running": {
+    "message": "Không chạy trong tab này. Nếu đây là tab Twitch, hãy tải lại. Tab mở trước khi cài hoặc cập nhật tiện ích cần tải lại."
+  },
+  "pop_tab_not_channel": {
+    "message": "Không ở trang kênh."
+  },
+  "pop_time_under_minute": {
+    "message": "Chưa tới 1 phút"
+  },
+  "pop_summary_found": {
+    "message": "Đã thấy"
+  },
+  "pop_summary_missing": {
+    "message": "Không thấy: hãy chắc là đã đăng nhập và khung chat không bị thu gọn"
+  },
+  "pop_bonus_paused": {
+    "message": "Đã tạm dừng"
+  },
+  "pop_bonus_claiming": {
+    "message": "Đã thấy rương, đang nhận…"
+  },
+  "pop_bonus_found": {
+    "message": "Đã thấy rương"
+  },
+  "pop_bonus_waiting": {
+    "message": "Chưa có (khoảng 15 phút một lần trên cùng kênh)"
+  },
+  "pop_channels_title": {
+    "message": "Theo kênh"
+  },
+  "pop_no_data": {
+    "message": "Chưa có dữ liệu"
+  },
+  "pop_reset": {
+    "message": "Đặt lại"
+  },
+  "pop_reset_confirm": {
+    "message": "Nhấn lần nữa để xác nhận"
+  },
+  "pop_settings": {
+    "message": "Cài đặt"
+  },
+  "pop_version": {
+    "message": "Phiên bản $1"
+  },
+  "pop_update_available": {
+    "message": "Đã có phiên bản $1. Nhấn để xem cách cập nhật."
+  },
+  "time_just_now": {
+    "message": "vừa xong"
+  },
+  "opt_title": {
+    "message": "Cài đặt"
+  },
+  "opt_lang_title": {
+    "message": "Ngôn ngữ"
+  },
+  "opt_lang_auto": {
+    "message": "Theo trình duyệt"
+  },
+  "opt_update_title": {
+    "message": "Cập nhật"
+  },
+  "opt_channel_github": {
+    "message": "Bản GitHub",
+    "description": "How the extension was installed: downloaded from GitHub Releases."
+  },
+  "opt_channel_firefox": {
+    "message": "Tiện ích tạm thời Firefox"
+  },
+  "opt_channel_dev": {
+    "message": "Bản phát triển"
+  },
+  "opt_channel_store": {
+    "message": "Bản cửa hàng"
+  },
+  "opt_update_check_now": {
+    "message": "Kiểm tra ngay"
+  },
+  "opt_update_checking": {
+    "message": "Đang kiểm tra…"
+  },
+  "opt_update_never": {
+    "message": "Chưa kiểm tra"
+  },
+  "opt_update_checked_at": {
+    "message": "Kiểm tra lần cuối: $1",
+    "description": "$1 is a date and time."
+  },
+  "opt_update_latest": {
+    "message": "Bạn đang dùng bản mới nhất"
+  },
+  "opt_update_available": {
+    "message": "Đã có phiên bản $1"
+  },
+  "opt_update_auto": {
+    "message": "Kiểm tra mỗi ngày"
+  },
+  "opt_update_manual_note": {
+    "message": "Bản này không tự kiểm tra. Hãy dùng “Kiểm tra ngay”."
+  },
+  "opt_update_store_note": {
+    "message": "Cửa hàng sẽ tự cập nhật bản này."
+  },
+  "opt_update_download": {
+    "message": "Tải xuống"
+  },
+  "opt_update_release_page": {
+    "message": "Ghi chú phát hành"
+  },
+  "opt_update_steps_chromium": {
+    "message": "Giải nén tệp zip, rồi nhấn “Tải tiện ích đã giải nén” trên trang tiện ích và chọn thư mục đó. Thống kê vẫn giữ nguyên."
+  },
+  "opt_update_steps_firefox": {
+    "message": "Mở about:debugging#/runtime/this-firefox, nhấn “Tải tiện ích tạm thời…” và chọn tệp zip đã tải."
+  },
+  "opt_update_open_extensions": {
+    "message": "Mở trang tiện ích"
+  },
+  "opt_changelog_title": {
+    "message": "Có gì mới"
+  },
+  "opt_github": {
+    "message": "Dự án trên GitHub"
+  },
+  "upd_err_bad_reply": {
+    "message": "Không đọc được phản hồi của GitHub. Hãy thử lại sau."
+  },
+  "upd_err_offline": {
+    "message": "Không kết nối được GitHub. Hãy kiểm tra mạng."
+  },
+  "upd_err_busy": {
+    "message": "GitHub đang tạm giới hạn truy vấn. Hãy thử lại sau ít phút."
+  },
+  "upd_err_http": {
+    "message": "GitHub trả về lỗi ($1).",
+    "description": "$1 is an HTTP status code like 500."
+  },
+  "pop_time_minutes_one": {
+    "message": "Khoảng $1 phút"
+  },
+  "pop_time_minutes_other": {
+    "message": "Khoảng $1 phút"
+  },
+  "pop_bonus_retry_one": {
+    "message": "Không phản hồi, thử lại sau $1 giây"
+  },
+  "pop_bonus_retry_other": {
+    "message": "Không phản hồi, thử lại sau $1 giây"
+  },
+  "pop_count_one": {
+    "message": "$1 lần"
+  },
+  "pop_count_other": {
+    "message": "$1 lần"
+  },
+  "time_minutes_ago_one": {
+    "message": "$1 phút trước"
+  },
+  "time_minutes_ago_other": {
+    "message": "$1 phút trước"
+  },
+  "time_hours_ago_one": {
+    "message": "$1 giờ trước"
+  },
+  "time_hours_ago_other": {
+    "message": "$1 giờ trước"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "twitch-bonus-claimer",
+  "private": true,
+  "description": "Twitch 寶箱自動領取：在 Twitch 實況台自動點擊「額外獎勵」寶箱的 Edge、Chrome、Firefox 擴充功能。",
+  "scripts": {
+    "check": "node tools/check.js",
+    "build": "node tools/build.js all",
+    "changelog": "node tools/changelog.js",
+    "release-notes": "node tools/release-notes.js",
+    "test:unit": "node --test test/unit/*.test.js",
+    "test:page": "node test/server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

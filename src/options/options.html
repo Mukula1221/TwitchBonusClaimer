@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <title data-i18n="opt_title">設定</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <h1 data-i18n="ext_name">Twitch 寶箱自動領取</h1>
+
+    <section class="card">
+      <h2><label for="lang" data-i18n="opt_lang_title">語言</label></h2>
+      <select id="lang"></select>
+    </section>
+
+    <section class="card" id="updateBox">
+      <h2 data-i18n="opt_update_title">檢查新版</h2>
+      <div class="row">
+        <div class="grow">
+          <div><strong id="updateCurrent"></strong> <span id="updateChannel" class="tag"></span></div>
+          <div id="updateState"></div>
+          <div id="updateCheckedAt" class="muted"></div>
+        </div>
+        <button id="updateCheckNow" type="button" data-i18n="opt_update_check_now">立即檢查</button>
+      </div>
+      <div id="updateGet" class="get" hidden>
+        <div class="row">
+          <button id="updateDownload" class="primary" type="button" hidden data-i18n="opt_update_download">下載新版</button>
+          <button id="updatePage" class="link" type="button" hidden data-i18n="opt_update_release_page">看這一版的說明</button>
+        </div>
+        <p id="updateSteps"></p>
+        <button id="updateExtensions" type="button" hidden data-i18n="opt_update_open_extensions">打開擴充功能管理頁</button>
+      </div>
+      <label id="updateAutoRow" class="check" hidden><input type="checkbox" id="updateAuto"> <span data-i18n="opt_update_auto">每天自動檢查</span></label>
+      <p id="updateNote" class="muted" hidden></p>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="opt_changelog_title">版本紀錄</h2>
+      <div id="changelog"></div>
+    </section>
+
+    <p class="muted"><a id="repo" target="_blank" data-i18n="opt_github">GitHub 上的專案</a></p>
+  </main>
+
+  <script src="../shared/platform.js"></script>
+  <script src="../shared/i18n.js"></script>
+  <script src="../shared/update.js"></script>
+  <script src="changelog.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

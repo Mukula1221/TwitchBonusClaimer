@@ -1,0 +1,238 @@
+{
+  "locale_code": {
+    "message": "ko"
+  },
+  "lang_tag": {
+    "message": "ko"
+  },
+  "ext_name": {
+    "message": "Twitch 보너스 자동 수령"
+  },
+  "ext_short_name": {
+    "message": "보너스 수령"
+  },
+  "ext_description": {
+    "message": "Twitch 방송에서 보너스 상자를 자동으로 찾아 클릭해 채널 포인트를 받습니다.",
+    "description": "Store and extensions-page description."
+  },
+  "pop_toggle_title": {
+    "message": "자동 수령 켜기/끄기",
+    "description": "Tooltip of the on/off switch in the popup header."
+  },
+  "pop_toggle_label": {
+    "message": "보너스 자동 수령",
+    "description": "Screen reader label of the on/off switch."
+  },
+  "pop_status_on": {
+    "message": "작동 중: Twitch 방송을 열어 두면 보너스를 자동으로 받습니다"
+  },
+  "pop_status_off": {
+    "message": "일시 중지됨: 보너스를 클릭하지 않습니다"
+  },
+  "pop_total_label": {
+    "message": "받은 횟수"
+  },
+  "pop_points_label": {
+    "message": "획득 포인트(추정)"
+  },
+  "pop_points_tip": {
+    "message": "한 번에 50포인트로 추정합니다. 구독 보너스가 있으면 실제로는 더 많습니다."
+  },
+  "pop_last": {
+    "message": "최근: $1 · $2",
+    "description": "$1 is the channel name, $2 is a time like \"5 minutes ago\"."
+  },
+  "pop_unknown_channel": {
+    "message": "알 수 없는 채널"
+  },
+  "pop_no_claims": {
+    "message": "아직 받은 기록이 없습니다. 방송에 잠시 머무르면 보너스가 나타날 때 자동으로 받습니다."
+  },
+  "pop_since": {
+    "message": "$1부터 집계",
+    "description": "$1 is a date."
+  },
+  "pop_tab_title": {
+    "message": "현재 탭"
+  },
+  "pop_tab_channel": {
+    "message": "채널"
+  },
+  "pop_tab_time": {
+    "message": "머문 시간"
+  },
+  "pop_tab_summary": {
+    "message": "포인트 영역"
+  },
+  "pop_tab_bonus": {
+    "message": "보너스"
+  },
+  "pop_tab_not_running": {
+    "message": "이 탭에서는 실행되지 않습니다. Twitch 탭이면 새로고침하세요. 확장 프로그램을 설치하거나 업데이트하기 전에 열린 탭은 새로고침해야 합니다."
+  },
+  "pop_tab_not_channel": {
+    "message": "방송 페이지가 아닙니다."
+  },
+  "pop_time_under_minute": {
+    "message": "1분 미만"
+  },
+  "pop_summary_found": {
+    "message": "찾음"
+  },
+  "pop_summary_missing": {
+    "message": "찾을 수 없음: 로그인했는지, 채팅이 접혀 있지 않은지 확인하세요"
+  },
+  "pop_bonus_paused": {
+    "message": "일시 중지됨"
+  },
+  "pop_bonus_claiming": {
+    "message": "보너스 발견, 받는 중…"
+  },
+  "pop_bonus_found": {
+    "message": "보너스 발견"
+  },
+  "pop_bonus_waiting": {
+    "message": "아직 없음(같은 방송에서 약 15분마다)"
+  },
+  "pop_channels_title": {
+    "message": "채널별"
+  },
+  "pop_no_data": {
+    "message": "데이터 없음"
+  },
+  "pop_reset": {
+    "message": "통계 초기화"
+  },
+  "pop_reset_confirm": {
+    "message": "한 번 더 눌러 확인"
+  },
+  "pop_settings": {
+    "message": "설정"
+  },
+  "pop_version": {
+    "message": "버전 $1"
+  },
+  "pop_update_available": {
+    "message": "새 버전 $1이(가) 있습니다. 업데이트 방법 보기"
+  },
+  "time_just_now": {
+    "message": "방금"
+  },
+  "opt_title": {
+    "message": "설정"
+  },
+  "opt_lang_title": {
+    "message": "언어"
+  },
+  "opt_lang_auto": {
+    "message": "브라우저와 같게"
+  },
+  "opt_update_title": {
+    "message": "업데이트"
+  },
+  "opt_channel_github": {
+    "message": "GitHub 버전",
+    "description": "How the extension was installed: downloaded from GitHub Releases."
+  },
+  "opt_channel_firefox": {
+    "message": "Firefox 임시 부가 기능"
+  },
+  "opt_channel_dev": {
+    "message": "개발 버전"
+  },
+  "opt_channel_store": {
+    "message": "스토어 버전"
+  },
+  "opt_update_check_now": {
+    "message": "지금 확인"
+  },
+  "opt_update_checking": {
+    "message": "확인 중…"
+  },
+  "opt_update_never": {
+    "message": "아직 확인하지 않음"
+  },
+  "opt_update_checked_at": {
+    "message": "마지막 확인: $1",
+    "description": "$1 is a date and time."
+  },
+  "opt_update_latest": {
+    "message": "최신 버전입니다"
+  },
+  "opt_update_available": {
+    "message": "새 버전 $1 있음"
+  },
+  "opt_update_auto": {
+    "message": "매일 자동 확인"
+  },
+  "opt_update_manual_note": {
+    "message": "이 버전은 자동으로 확인하지 않습니다. \"지금 확인\"을 누르세요."
+  },
+  "opt_update_store_note": {
+    "message": "스토어에서 설치한 버전은 스토어가 자동으로 업데이트합니다."
+  },
+  "opt_update_download": {
+    "message": "다운로드"
+  },
+  "opt_update_release_page": {
+    "message": "릴리스 노트"
+  },
+  "opt_update_steps_chromium": {
+    "message": "다운로드한 zip의 압축을 풀고 확장 프로그램 페이지에서 \"압축해제된 확장 프로그램을 로드합니다\"를 눌러 그 폴더를 선택하세요. 통계는 유지됩니다."
+  },
+  "opt_update_steps_firefox": {
+    "message": "about:debugging#/runtime/this-firefox를 열고 \"임시 부가 기능 로드\"를 눌러 다운로드한 zip을 선택하세요."
+  },
+  "opt_update_open_extensions": {
+    "message": "확장 프로그램 페이지 열기"
+  },
+  "opt_changelog_title": {
+    "message": "업데이트 내역"
+  },
+  "opt_github": {
+    "message": "GitHub 프로젝트"
+  },
+  "upd_err_bad_reply": {
+    "message": "GitHub 응답을 읽을 수 없습니다. 나중에 다시 시도하세요."
+  },
+  "upd_err_offline": {
+    "message": "GitHub에 연결할 수 없습니다. 네트워크를 확인하세요."
+  },
+  "upd_err_busy": {
+    "message": "GitHub에서 요청을 일시적으로 제한하고 있습니다. 잠시 후 다시 시도하세요."
+  },
+  "upd_err_http": {
+    "message": "GitHub에서 오류를 반환했습니다($1).",
+    "description": "$1 is an HTTP status code like 500."
+  },
+  "pop_time_minutes_one": {
+    "message": "약 $1분"
+  },
+  "pop_time_minutes_other": {
+    "message": "약 $1분"
+  },
+  "pop_bonus_retry_one": {
+    "message": "반응 없음, $1초 후 다시 시도"
+  },
+  "pop_bonus_retry_other": {
+    "message": "반응 없음, $1초 후 다시 시도"
+  },
+  "pop_count_one": {
+    "message": "$1회"
+  },
+  "pop_count_other": {
+    "message": "$1회"
+  },
+  "time_minutes_ago_one": {
+    "message": "$1분 전"
+  },
+  "time_minutes_ago_other": {
+    "message": "$1분 전"
+  },
+  "time_hours_ago_one": {
+    "message": "$1시간 전"
+  },
+  "time_hours_ago_other": {
+    "message": "$1시간 전"
+  }
+}

@@ -1,0 +1,238 @@
+{
+  "locale_code": {
+    "message": "th"
+  },
+  "lang_tag": {
+    "message": "th"
+  },
+  "ext_name": {
+    "message": "Twitch Bonus Claimer"
+  },
+  "ext_short_name": {
+    "message": "Bonus Claimer"
+  },
+  "ext_description": {
+    "message": "ค้นหาและคลิกกล่องโบนัสในช่อง Twitch โดยอัตโนมัติเพื่อเก็บแต้มช่อง",
+    "description": "Store and extensions-page description."
+  },
+  "pop_toggle_title": {
+    "message": "เปิดหรือหยุดการรับอัตโนมัติ",
+    "description": "Tooltip of the on/off switch in the popup header."
+  },
+  "pop_toggle_label": {
+    "message": "รับกล่องโบนัสอัตโนมัติ",
+    "description": "Screen reader label of the on/off switch."
+  },
+  "pop_status_on": {
+    "message": "ทำงานอยู่: เปิดช่อง Twitch ไว้แล้วจะรับกล่องโบนัสให้อัตโนมัติ"
+  },
+  "pop_status_off": {
+    "message": "หยุดชั่วคราว: จะไม่คลิกกล่องโบนัส"
+  },
+  "pop_total_label": {
+    "message": "รับแล้ว"
+  },
+  "pop_points_label": {
+    "message": "แต้ม (โดยประมาณ)"
+  },
+  "pop_points_tip": {
+    "message": "คิดครั้งละ 50 แต้ม ถ้ามีโบนัสผู้ติดตามแบบสมัครสมาชิกจะได้มากกว่านี้"
+  },
+  "pop_last": {
+    "message": "ล่าสุด: $1 · $2",
+    "description": "$1 is the channel name, $2 is a time like \"5 minutes ago\"."
+  },
+  "pop_unknown_channel": {
+    "message": "ช่องที่ไม่ทราบ"
+  },
+  "pop_no_claims": {
+    "message": "ยังไม่มีประวัติ อยู่ในช่องสักพัก เมื่อกล่องโบนัสโผล่มาจะรับให้อัตโนมัติ"
+  },
+  "pop_since": {
+    "message": "ตั้งแต่ $1",
+    "description": "$1 is a date."
+  },
+  "pop_tab_title": {
+    "message": "แท็บนี้"
+  },
+  "pop_tab_channel": {
+    "message": "ช่อง"
+  },
+  "pop_tab_time": {
+    "message": "เวลาที่อยู่"
+  },
+  "pop_tab_summary": {
+    "message": "ส่วนแต้ม"
+  },
+  "pop_tab_bonus": {
+    "message": "กล่องโบนัส"
+  },
+  "pop_tab_not_running": {
+    "message": "ไม่ได้ทำงานในแท็บนี้ ถ้าเป็นแท็บ Twitch ให้โหลดหน้าใหม่ แท็บที่เปิดไว้ก่อนติดตั้งหรืออัปเดตส่วนขยายต้องโหลดใหม่"
+  },
+  "pop_tab_not_channel": {
+    "message": "ไม่ได้อยู่ในหน้าช่อง"
+  },
+  "pop_time_under_minute": {
+    "message": "ไม่ถึง 1 นาที"
+  },
+  "pop_summary_found": {
+    "message": "พบแล้ว"
+  },
+  "pop_summary_missing": {
+    "message": "ไม่พบ: ตรวจสอบว่าเข้าสู่ระบบแล้ว และไม่ได้ย่อแชทไว้"
+  },
+  "pop_bonus_paused": {
+    "message": "หยุดชั่วคราว"
+  },
+  "pop_bonus_claiming": {
+    "message": "พบกล่องโบนัส กำลังรับ…"
+  },
+  "pop_bonus_found": {
+    "message": "พบกล่องโบนัส"
+  },
+  "pop_bonus_waiting": {
+    "message": "ยังไม่มา (ช่องเดิมประมาณทุก 15 นาที)"
+  },
+  "pop_channels_title": {
+    "message": "แยกตามช่อง"
+  },
+  "pop_no_data": {
+    "message": "ยังไม่มีข้อมูล"
+  },
+  "pop_reset": {
+    "message": "รีเซ็ตสถิติ"
+  },
+  "pop_reset_confirm": {
+    "message": "คลิกอีกครั้งเพื่อยืนยัน"
+  },
+  "pop_settings": {
+    "message": "การตั้งค่า"
+  },
+  "pop_version": {
+    "message": "เวอร์ชัน $1"
+  },
+  "pop_update_available": {
+    "message": "มีเวอร์ชัน $1 แล้ว คลิกเพื่อดูวิธีอัปเดต"
+  },
+  "time_just_now": {
+    "message": "เมื่อสักครู่"
+  },
+  "opt_title": {
+    "message": "การตั้งค่า"
+  },
+  "opt_lang_title": {
+    "message": "ภาษา"
+  },
+  "opt_lang_auto": {
+    "message": "ตามเบราว์เซอร์"
+  },
+  "opt_update_title": {
+    "message": "การอัปเดต"
+  },
+  "opt_channel_github": {
+    "message": "เวอร์ชัน GitHub",
+    "description": "How the extension was installed: downloaded from GitHub Releases."
+  },
+  "opt_channel_firefox": {
+    "message": "ส่วนเสริมชั่วคราวของ Firefox"
+  },
+  "opt_channel_dev": {
+    "message": "เวอร์ชันพัฒนา"
+  },
+  "opt_channel_store": {
+    "message": "เวอร์ชันจากสโตร์"
+  },
+  "opt_update_check_now": {
+    "message": "ตรวจสอบตอนนี้"
+  },
+  "opt_update_checking": {
+    "message": "กำลังตรวจสอบ…"
+  },
+  "opt_update_never": {
+    "message": "ยังไม่เคยตรวจสอบ"
+  },
+  "opt_update_checked_at": {
+    "message": "ตรวจสอบล่าสุด: $1",
+    "description": "$1 is a date and time."
+  },
+  "opt_update_latest": {
+    "message": "เป็นเวอร์ชันล่าสุดแล้ว"
+  },
+  "opt_update_available": {
+    "message": "มีเวอร์ชัน $1 แล้ว"
+  },
+  "opt_update_auto": {
+    "message": "ตรวจสอบทุกวัน"
+  },
+  "opt_update_manual_note": {
+    "message": "เวอร์ชันนี้ไม่ตรวจสอบเอง ให้กด “ตรวจสอบตอนนี้”"
+  },
+  "opt_update_store_note": {
+    "message": "สโตร์จะอัปเดตเวอร์ชันนี้ให้เอง"
+  },
+  "opt_update_download": {
+    "message": "ดาวน์โหลด"
+  },
+  "opt_update_release_page": {
+    "message": "บันทึกประจำรุ่น"
+  },
+  "opt_update_steps_chromium": {
+    "message": "แตกไฟล์ zip ที่ดาวน์โหลด แล้วกด “โหลดส่วนขยายที่คลายการแพ็ก” ในหน้าส่วนขยายและเลือกโฟลเดอร์นั้น สถิติจะยังอยู่"
+  },
+  "opt_update_steps_firefox": {
+    "message": "เปิด about:debugging#/runtime/this-firefox กด “โหลดส่วนเสริมชั่วคราว…” แล้วเลือกไฟล์ zip ที่ดาวน์โหลด"
+  },
+  "opt_update_open_extensions": {
+    "message": "เปิดหน้าส่วนขยาย"
+  },
+  "opt_changelog_title": {
+    "message": "มีอะไรใหม่"
+  },
+  "opt_github": {
+    "message": "โปรเจกต์บน GitHub"
+  },
+  "upd_err_bad_reply": {
+    "message": "อ่านคำตอบจาก GitHub ไม่ได้ ลองใหม่ภายหลัง"
+  },
+  "upd_err_offline": {
+    "message": "เชื่อมต่อ GitHub ไม่ได้ ตรวจสอบการเชื่อมต่อ"
+  },
+  "upd_err_busy": {
+    "message": "GitHub จำกัดคำขอชั่วคราว ลองใหม่อีกสักพัก"
+  },
+  "upd_err_http": {
+    "message": "GitHub ตอบกลับข้อผิดพลาด ($1)",
+    "description": "$1 is an HTTP status code like 500."
+  },
+  "pop_time_minutes_one": {
+    "message": "ประมาณ $1 นาที"
+  },
+  "pop_time_minutes_other": {
+    "message": "ประมาณ $1 นาที"
+  },
+  "pop_bonus_retry_one": {
+    "message": "ไม่มีการตอบสนอง จะลองใหม่ใน $1 วินาที"
+  },
+  "pop_bonus_retry_other": {
+    "message": "ไม่มีการตอบสนอง จะลองใหม่ใน $1 วินาที"
+  },
+  "pop_count_one": {
+    "message": "$1 ครั้ง"
+  },
+  "pop_count_other": {
+    "message": "$1 ครั้ง"
+  },
+  "time_minutes_ago_one": {
+    "message": "$1 นาทีที่แล้ว"
+  },
+  "time_minutes_ago_other": {
+    "message": "$1 นาทีที่แล้ว"
+  },
+  "time_hours_ago_one": {
+    "message": "$1 ชั่วโมงที่แล้ว"
+  },
+  "time_hours_ago_other": {
+    "message": "$1 ชั่วโมงที่แล้ว"
+  }
+}

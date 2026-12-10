@@ -1,0 +1,238 @@
+{
+  "locale_code": {
+    "message": "de"
+  },
+  "lang_tag": {
+    "message": "de"
+  },
+  "ext_name": {
+    "message": "Twitch Bonus Claimer"
+  },
+  "ext_short_name": {
+    "message": "Bonus Claimer"
+  },
+  "ext_description": {
+    "message": "Findet und klickt die Bonustruhe auf Twitch-Kanälen automatisch, um Kanalpunkte zu sammeln.",
+    "description": "Store and extensions-page description."
+  },
+  "pop_toggle_title": {
+    "message": "Automatisches Abholen ein- oder ausschalten",
+    "description": "Tooltip of the on/off switch in the popup header."
+  },
+  "pop_toggle_label": {
+    "message": "Bonustruhen automatisch abholen",
+    "description": "Screen reader label of the on/off switch."
+  },
+  "pop_status_on": {
+    "message": "Aktiv: Bonustruhen werden abgeholt, solange ein Twitch-Kanal offen ist"
+  },
+  "pop_status_off": {
+    "message": "Pausiert: Bonustruhen werden nicht angeklickt"
+  },
+  "pop_total_label": {
+    "message": "Abgeholt"
+  },
+  "pop_points_label": {
+    "message": "Punkte (ca.)"
+  },
+  "pop_points_tip": {
+    "message": "Geschätzt mit 50 Punkten pro Truhe. Mit Abo-Bonus sind es mehr."
+  },
+  "pop_last": {
+    "message": "Zuletzt: $1 · $2",
+    "description": "$1 is the channel name, $2 is a time like \"5 minutes ago\"."
+  },
+  "pop_unknown_channel": {
+    "message": "unbekannter Kanal"
+  },
+  "pop_no_claims": {
+    "message": "Noch nichts abgeholt. Bleib eine Weile auf einem Kanal, dann wird die Truhe abgeholt, sobald sie erscheint."
+  },
+  "pop_since": {
+    "message": "Seit $1",
+    "description": "$1 is a date."
+  },
+  "pop_tab_title": {
+    "message": "Dieser Tab"
+  },
+  "pop_tab_channel": {
+    "message": "Kanal"
+  },
+  "pop_tab_time": {
+    "message": "Dauer"
+  },
+  "pop_tab_summary": {
+    "message": "Punktebereich"
+  },
+  "pop_tab_bonus": {
+    "message": "Bonustruhe"
+  },
+  "pop_tab_not_running": {
+    "message": "Läuft in diesem Tab nicht. Wenn es ein Twitch-Tab ist, lade ihn neu. Tabs, die vor der Installation oder dem Update geöffnet wurden, müssen neu geladen werden."
+  },
+  "pop_tab_not_channel": {
+    "message": "Keine Kanalseite."
+  },
+  "pop_time_under_minute": {
+    "message": "Weniger als eine Minute"
+  },
+  "pop_summary_found": {
+    "message": "Gefunden"
+  },
+  "pop_summary_missing": {
+    "message": "Nicht gefunden: Bist du angemeldet und ist der Chat nicht eingeklappt?"
+  },
+  "pop_bonus_paused": {
+    "message": "Pausiert"
+  },
+  "pop_bonus_claiming": {
+    "message": "Truhe gefunden, wird abgeholt…"
+  },
+  "pop_bonus_found": {
+    "message": "Truhe gefunden"
+  },
+  "pop_bonus_waiting": {
+    "message": "Noch nicht (etwa alle 15 Minuten auf demselben Kanal)"
+  },
+  "pop_channels_title": {
+    "message": "Nach Kanal"
+  },
+  "pop_no_data": {
+    "message": "Noch keine Daten"
+  },
+  "pop_reset": {
+    "message": "Statistik zurücksetzen"
+  },
+  "pop_reset_confirm": {
+    "message": "Zum Bestätigen erneut klicken"
+  },
+  "pop_settings": {
+    "message": "Einstellungen"
+  },
+  "pop_version": {
+    "message": "Version $1"
+  },
+  "pop_update_available": {
+    "message": "Version $1 ist verfügbar. Klicke, um zu sehen, wie du aktualisierst."
+  },
+  "time_just_now": {
+    "message": "gerade eben"
+  },
+  "opt_title": {
+    "message": "Einstellungen"
+  },
+  "opt_lang_title": {
+    "message": "Sprache"
+  },
+  "opt_lang_auto": {
+    "message": "Wie im Browser"
+  },
+  "opt_update_title": {
+    "message": "Updates"
+  },
+  "opt_channel_github": {
+    "message": "GitHub-Version",
+    "description": "How the extension was installed: downloaded from GitHub Releases."
+  },
+  "opt_channel_firefox": {
+    "message": "Temporäres Firefox-Add-on"
+  },
+  "opt_channel_dev": {
+    "message": "Entwicklerversion"
+  },
+  "opt_channel_store": {
+    "message": "Store-Version"
+  },
+  "opt_update_check_now": {
+    "message": "Jetzt prüfen"
+  },
+  "opt_update_checking": {
+    "message": "Wird geprüft…"
+  },
+  "opt_update_never": {
+    "message": "Noch nicht geprüft"
+  },
+  "opt_update_checked_at": {
+    "message": "Zuletzt geprüft: $1",
+    "description": "$1 is a date and time."
+  },
+  "opt_update_latest": {
+    "message": "Du hast die neueste Version"
+  },
+  "opt_update_available": {
+    "message": "Version $1 ist verfügbar"
+  },
+  "opt_update_auto": {
+    "message": "Täglich prüfen"
+  },
+  "opt_update_manual_note": {
+    "message": "Diese Version prüft nicht automatisch. Nutze „Jetzt prüfen“."
+  },
+  "opt_update_store_note": {
+    "message": "Der Store hält diese Version aktuell."
+  },
+  "opt_update_download": {
+    "message": "Herunterladen"
+  },
+  "opt_update_release_page": {
+    "message": "Versionshinweise"
+  },
+  "opt_update_steps_chromium": {
+    "message": "Entpacke die ZIP-Datei, klicke auf der Erweiterungsseite auf „Entpackte Erweiterung laden“ und wähle den Ordner. Die Statistik bleibt erhalten."
+  },
+  "opt_update_steps_firefox": {
+    "message": "Öffne about:debugging#/runtime/this-firefox, klicke auf „Temporäres Add-on laden…“ und wähle die ZIP-Datei."
+  },
+  "opt_update_open_extensions": {
+    "message": "Erweiterungsseite öffnen"
+  },
+  "opt_changelog_title": {
+    "message": "Neuigkeiten"
+  },
+  "opt_github": {
+    "message": "Projekt auf GitHub"
+  },
+  "upd_err_bad_reply": {
+    "message": "Die Antwort von GitHub war unlesbar. Versuch es später noch einmal."
+  },
+  "upd_err_offline": {
+    "message": "GitHub ist nicht erreichbar. Prüfe deine Verbindung."
+  },
+  "upd_err_busy": {
+    "message": "GitHub begrenzt gerade Anfragen. Versuch es später erneut."
+  },
+  "upd_err_http": {
+    "message": "GitHub hat einen Fehler gemeldet ($1).",
+    "description": "$1 is an HTTP status code like 500."
+  },
+  "pop_time_minutes_one": {
+    "message": "Etwa $1 Minute"
+  },
+  "pop_time_minutes_other": {
+    "message": "Etwa $1 Minuten"
+  },
+  "pop_bonus_retry_one": {
+    "message": "Keine Reaktion, neuer Versuch in $1 Sekunde"
+  },
+  "pop_bonus_retry_other": {
+    "message": "Keine Reaktion, neuer Versuch in $1 Sekunden"
+  },
+  "pop_count_one": {
+    "message": "$1-mal"
+  },
+  "pop_count_other": {
+    "message": "$1-mal"
+  },
+  "time_minutes_ago_one": {
+    "message": "vor $1 Minute"
+  },
+  "time_minutes_ago_other": {
+    "message": "vor $1 Minuten"
+  },
+  "time_hours_ago_one": {
+    "message": "vor $1 Stunde"
+  },
+  "time_hours_ago_other": {
+    "message": "vor $1 Stunden"
+  }
+}

@@ -1,0 +1,238 @@
+{
+  "locale_code": {
+    "message": "nan_TW"
+  },
+  "lang_tag": {
+    "message": "nan-Hant-TW"
+  },
+  "ext_name": {
+    "message": "Twitch 寶箱自動領取"
+  },
+  "ext_short_name": {
+    "message": "寶箱領取"
+  },
+  "ext_description": {
+    "message": "佇 Twitch 實況台自動揣「額外獎勵」寶箱閣共揤落去，提頻道點數。",
+    "description": "Store and extensions-page description."
+  },
+  "pop_toggle_title": {
+    "message": "開抑是暫停自動領",
+    "description": "Tooltip of the on/off switch in the popup header."
+  },
+  "pop_toggle_label": {
+    "message": "自動領寶箱",
+    "description": "Screen reader label of the on/off switch."
+  },
+  "pop_status_on": {
+    "message": "當咧運作：Twitch 實況台開咧就會自動領寶箱"
+  },
+  "pop_status_off": {
+    "message": "暫停矣，袂自動揤寶箱"
+  },
+  "pop_total_label": {
+    "message": "已經領的擺數"
+  },
+  "pop_points_label": {
+    "message": "大約提著的點數"
+  },
+  "pop_points_tip": {
+    "message": "一擺用 50 點算；有訂閱加成的話實際會閣較濟"
+  },
+  "pop_last": {
+    "message": "上尾一擺：$1・$2",
+    "description": "$1 is the channel name, $2 is a time like \"5 minutes ago\"."
+  },
+  "pop_unknown_channel": {
+    "message": "毋知佗一台"
+  },
+  "pop_no_claims": {
+    "message": "猶無領的紀錄。去實況台蹛一睏仔，寶箱出來就會自動領。"
+  },
+  "pop_since": {
+    "message": "對 $1 開始算",
+    "description": "$1 is a date."
+  },
+  "pop_tab_title": {
+    "message": "這馬的分頁"
+  },
+  "pop_tab_channel": {
+    "message": "實況台"
+  },
+  "pop_tab_time": {
+    "message": "蹛偌久"
+  },
+  "pop_tab_summary": {
+    "message": "點數區塊"
+  },
+  "pop_tab_bonus": {
+    "message": "寶箱"
+  },
+  "pop_tab_not_running": {
+    "message": "這个分頁無咧行。若是 Twitch 分頁，請重新整理網頁（安裝抑更新擴充功能進前就開咧的分頁攏愛重新整理）。"
+  },
+  "pop_tab_not_channel": {
+    "message": "這馬無佇實況台的網頁。"
+  },
+  "pop_time_under_minute": {
+    "message": "無夠 1 分鐘"
+  },
+  "pop_summary_found": {
+    "message": "揣著矣"
+  },
+  "pop_summary_missing": {
+    "message": "揣無：請確認有登入，聊天室嘛無收起來"
+  },
+  "pop_bonus_paused": {
+    "message": "暫停矣"
+  },
+  "pop_bonus_claiming": {
+    "message": "看著寶箱矣，當咧領…"
+  },
+  "pop_bonus_found": {
+    "message": "看著寶箱矣"
+  },
+  "pop_bonus_waiting": {
+    "message": "猶未出來（仝一台大約 15 分鐘一擺）"
+  },
+  "pop_channels_title": {
+    "message": "逐台"
+  },
+  "pop_no_data": {
+    "message": "猶無資料"
+  },
+  "pop_reset": {
+    "message": "重設統計"
+  },
+  "pop_reset_confirm": {
+    "message": "閣揤一擺確認"
+  },
+  "pop_settings": {
+    "message": "設定"
+  },
+  "pop_version": {
+    "message": "版本 $1"
+  },
+  "pop_update_available": {
+    "message": "有新版 $1，揤遮看按怎更新"
+  },
+  "time_just_now": {
+    "message": "拄才"
+  },
+  "opt_title": {
+    "message": "設定"
+  },
+  "opt_lang_title": {
+    "message": "語言"
+  },
+  "opt_lang_auto": {
+    "message": "綴瀏覽器"
+  },
+  "opt_update_title": {
+    "message": "檢查新版"
+  },
+  "opt_channel_github": {
+    "message": "GitHub 版",
+    "description": "How the extension was installed: downloaded from GitHub Releases."
+  },
+  "opt_channel_firefox": {
+    "message": "Firefox 暫時載入"
+  },
+  "opt_channel_dev": {
+    "message": "開發版"
+  },
+  "opt_channel_store": {
+    "message": "商店版"
+  },
+  "opt_update_check_now": {
+    "message": "隨檢查"
+  },
+  "opt_update_checking": {
+    "message": "當咧檢查…"
+  },
+  "opt_update_never": {
+    "message": "猶未檢查過"
+  },
+  "opt_update_checked_at": {
+    "message": "頂擺檢查：$1",
+    "description": "$1 is a date and time."
+  },
+  "opt_update_latest": {
+    "message": "已經是上新版"
+  },
+  "opt_update_available": {
+    "message": "有新版 $1"
+  },
+  "opt_update_auto": {
+    "message": "逐工自動檢查"
+  },
+  "opt_update_manual_note": {
+    "message": "這个版本袂自動檢查，愛揤「隨檢查」。"
+  },
+  "opt_update_store_note": {
+    "message": "對商店裝的版本由商店自動更新。"
+  },
+  "opt_update_download": {
+    "message": "下載新版"
+  },
+  "opt_update_release_page": {
+    "message": "看這版的說明"
+  },
+  "opt_update_steps_chromium": {
+    "message": "共下載的 zip 解開，去擴充功能管理頁揤「載入解壓縮」揀彼个資料夾。統計會留咧。"
+  },
+  "opt_update_steps_firefox": {
+    "message": "去 about:debugging#/runtime/this-firefox 揤「載入暫時附加元件」，揀下載的 zip。"
+  },
+  "opt_update_open_extensions": {
+    "message": "拍開擴充功能管理頁"
+  },
+  "opt_changelog_title": {
+    "message": "版本紀錄"
+  },
+  "opt_github": {
+    "message": "GitHub 頂懸的專案"
+  },
+  "upd_err_bad_reply": {
+    "message": "GitHub 的回應看無，等一下才閣試。"
+  },
+  "upd_err_offline": {
+    "message": "連袂著 GitHub，請確認網路。"
+  },
+  "upd_err_busy": {
+    "message": "GitHub 暫時毋予查，請過一睏仔才閣試。"
+  },
+  "upd_err_http": {
+    "message": "GitHub 回應錯誤（$1）。",
+    "description": "$1 is an HTTP status code like 500."
+  },
+  "pop_time_minutes_one": {
+    "message": "大約 $1 分鐘"
+  },
+  "pop_time_minutes_other": {
+    "message": "大約 $1 分鐘"
+  },
+  "pop_bonus_retry_one": {
+    "message": "揤了無反應，$1 秒後閣試"
+  },
+  "pop_bonus_retry_other": {
+    "message": "揤了無反應，$1 秒後閣試"
+  },
+  "pop_count_one": {
+    "message": "$1 擺"
+  },
+  "pop_count_other": {
+    "message": "$1 擺"
+  },
+  "time_minutes_ago_one": {
+    "message": "$1 分鐘前"
+  },
+  "time_minutes_ago_other": {
+    "message": "$1 分鐘前"
+  },
+  "time_hours_ago_one": {
+    "message": "$1 點鐘前"
+  },
+  "time_hours_ago_other": {
+    "message": "$1 點鐘前"
+  }
+}

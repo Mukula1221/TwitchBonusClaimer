@@ -1,0 +1,238 @@
+{
+  "locale_code": {
+    "message": "tr"
+  },
+  "lang_tag": {
+    "message": "tr"
+  },
+  "ext_name": {
+    "message": "Twitch Bonus Claimer"
+  },
+  "ext_short_name": {
+    "message": "Bonus Claimer"
+  },
+  "ext_description": {
+    "message": "Twitch kanallarındaki bonus sandığını otomatik olarak bulup tıklar ve kanal puanlarını toplar.",
+    "description": "Store and extensions-page description."
+  },
+  "pop_toggle_title": {
+    "message": "Otomatik toplamayı aç veya duraklat",
+    "description": "Tooltip of the on/off switch in the popup header."
+  },
+  "pop_toggle_label": {
+    "message": "Bonus sandıklarını otomatik topla",
+    "description": "Screen reader label of the on/off switch."
+  },
+  "pop_status_on": {
+    "message": "Açık: Twitch kanalı açıkken sandıklar toplanır"
+  },
+  "pop_status_off": {
+    "message": "Duraklatıldı: sandıklara tıklanmayacak"
+  },
+  "pop_total_label": {
+    "message": "Toplanan"
+  },
+  "pop_points_label": {
+    "message": "Puan (yaklaşık)"
+  },
+  "pop_points_tip": {
+    "message": "Sandık başına 50 puan üzerinden hesaplanır. Abone bonusuyla daha fazladır."
+  },
+  "pop_last": {
+    "message": "Son: $1 · $2",
+    "description": "$1 is the channel name, $2 is a time like \"5 minutes ago\"."
+  },
+  "pop_unknown_channel": {
+    "message": "bilinmeyen kanal"
+  },
+  "pop_no_claims": {
+    "message": "Henüz bir şey toplanmadı. Bir kanalda biraz kalın, sandık çıkınca toplanır."
+  },
+  "pop_since": {
+    "message": "$1 tarihinden beri",
+    "description": "$1 is a date."
+  },
+  "pop_tab_title": {
+    "message": "Bu sekme"
+  },
+  "pop_tab_channel": {
+    "message": "Kanal"
+  },
+  "pop_tab_time": {
+    "message": "Süre"
+  },
+  "pop_tab_summary": {
+    "message": "Puan alanı"
+  },
+  "pop_tab_bonus": {
+    "message": "Sandık"
+  },
+  "pop_tab_not_running": {
+    "message": "Bu sekmede çalışmıyor. Twitch sekmesiyse yenileyin. Uzantı kurulmadan veya güncellenmeden önce açılan sekmelerin yenilenmesi gerekir."
+  },
+  "pop_tab_not_channel": {
+    "message": "Kanal sayfasında değil."
+  },
+  "pop_time_under_minute": {
+    "message": "1 dakikadan az"
+  },
+  "pop_summary_found": {
+    "message": "Bulundu"
+  },
+  "pop_summary_missing": {
+    "message": "Bulunamadı: giriş yaptığınızdan ve sohbetin daraltılmadığından emin olun"
+  },
+  "pop_bonus_paused": {
+    "message": "Duraklatıldı"
+  },
+  "pop_bonus_claiming": {
+    "message": "Sandık bulundu, toplanıyor…"
+  },
+  "pop_bonus_found": {
+    "message": "Sandık bulundu"
+  },
+  "pop_bonus_waiting": {
+    "message": "Henüz yok (aynı kanalda yaklaşık 15 dakikada bir)"
+  },
+  "pop_channels_title": {
+    "message": "Kanala göre"
+  },
+  "pop_no_data": {
+    "message": "Henüz veri yok"
+  },
+  "pop_reset": {
+    "message": "Sıfırla"
+  },
+  "pop_reset_confirm": {
+    "message": "Onaylamak için tekrar tıkla"
+  },
+  "pop_settings": {
+    "message": "Ayarlar"
+  },
+  "pop_version": {
+    "message": "Sürüm $1"
+  },
+  "pop_update_available": {
+    "message": "$1 sürümü çıktı. Nasıl güncelleneceğini görmek için tıklayın."
+  },
+  "time_just_now": {
+    "message": "az önce"
+  },
+  "opt_title": {
+    "message": "Ayarlar"
+  },
+  "opt_lang_title": {
+    "message": "Dil"
+  },
+  "opt_lang_auto": {
+    "message": "Tarayıcıyla aynı"
+  },
+  "opt_update_title": {
+    "message": "Güncellemeler"
+  },
+  "opt_channel_github": {
+    "message": "GitHub sürümü",
+    "description": "How the extension was installed: downloaded from GitHub Releases."
+  },
+  "opt_channel_firefox": {
+    "message": "Geçici Firefox eklentisi"
+  },
+  "opt_channel_dev": {
+    "message": "Geliştirme sürümü"
+  },
+  "opt_channel_store": {
+    "message": "Mağaza sürümü"
+  },
+  "opt_update_check_now": {
+    "message": "Şimdi kontrol et"
+  },
+  "opt_update_checking": {
+    "message": "Kontrol ediliyor…"
+  },
+  "opt_update_never": {
+    "message": "Henüz kontrol edilmedi"
+  },
+  "opt_update_checked_at": {
+    "message": "Son kontrol: $1",
+    "description": "$1 is a date and time."
+  },
+  "opt_update_latest": {
+    "message": "Güncelsiniz"
+  },
+  "opt_update_available": {
+    "message": "$1 sürümü çıktı"
+  },
+  "opt_update_auto": {
+    "message": "Her gün kontrol et"
+  },
+  "opt_update_manual_note": {
+    "message": "Bu sürüm otomatik kontrol etmez. “Şimdi kontrol et”i kullanın."
+  },
+  "opt_update_store_note": {
+    "message": "Bu sürümü mağaza günceller."
+  },
+  "opt_update_download": {
+    "message": "İndir"
+  },
+  "opt_update_release_page": {
+    "message": "Sürüm notları"
+  },
+  "opt_update_steps_chromium": {
+    "message": "Zip dosyasını açın, uzantılar sayfasında “Paketlenmemiş öğe yükle”ye tıklayıp o klasörü seçin. İstatistikler korunur."
+  },
+  "opt_update_steps_firefox": {
+    "message": "about:debugging#/runtime/this-firefox adresini açın, “Geçici Eklenti Yükle…”ye tıklayıp indirilen zip dosyasını seçin."
+  },
+  "opt_update_open_extensions": {
+    "message": "Uzantılar sayfasını aç"
+  },
+  "opt_changelog_title": {
+    "message": "Yenilikler"
+  },
+  "opt_github": {
+    "message": "GitHub’daki proje"
+  },
+  "upd_err_bad_reply": {
+    "message": "GitHub yanıtı okunamadı. Daha sonra tekrar deneyin."
+  },
+  "upd_err_offline": {
+    "message": "GitHub’a ulaşılamadı. Bağlantınızı kontrol edin."
+  },
+  "upd_err_busy": {
+    "message": "GitHub şu an istekleri sınırlıyor. Bir süre sonra tekrar deneyin."
+  },
+  "upd_err_http": {
+    "message": "GitHub bir hata döndürdü ($1).",
+    "description": "$1 is an HTTP status code like 500."
+  },
+  "pop_time_minutes_one": {
+    "message": "Yaklaşık $1 dakika"
+  },
+  "pop_time_minutes_other": {
+    "message": "Yaklaşık $1 dakika"
+  },
+  "pop_bonus_retry_one": {
+    "message": "Yanıt yok, $1 saniye sonra tekrar denenecek"
+  },
+  "pop_bonus_retry_other": {
+    "message": "Yanıt yok, $1 saniye sonra tekrar denenecek"
+  },
+  "pop_count_one": {
+    "message": "$1 kez"
+  },
+  "pop_count_other": {
+    "message": "$1 kez"
+  },
+  "time_minutes_ago_one": {
+    "message": "$1 dakika önce"
+  },
+  "time_minutes_ago_other": {
+    "message": "$1 dakika önce"
+  },
+  "time_hours_ago_one": {
+    "message": "$1 saat önce"
+  },
+  "time_hours_ago_other": {
+    "message": "$1 saat önce"
+  }
+}
