@@ -125,7 +125,7 @@
   }
 
   // 只在擴充功能自己的頁面自動套用。content.js 跑在 Twitch 的網頁上，不載入這個檔。
-  // 測試頁（popup-preview.html）不是擴充功能頁面，由測試頁自己呼叫 applyI18n。
+  // 測試頁（test/preview.html）不是擴充功能頁面，由測試頁自己呼叫 applyI18n。
   if (TBC.platform.isExtensionPage()) {
     const remembered = localStorage.getItem('tbc.uiLanguage');
     if (i18nLocales().includes(remembered) && remembered !== browserLocale()) {

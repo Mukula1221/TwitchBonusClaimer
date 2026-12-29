@@ -84,9 +84,9 @@ Firefox 版的設定：
 | 開發版 | 載入解壓縮，ID 是其他的 | 按「立即檢查」才問 |
 | 商店版 | 不是載入解壓縮 | 不連 GitHub，商店自己更新 |
 
-GitHub 版的 ID 來自 `tools/build.js` 的 `RELEASE_KEY`。改掉這把公鑰，已經裝過 GitHub 版的人會變成另一個擴充功能、看不到原本的統計。
 每天自動問的時候沒問到（連不上、GitHub 出錯），過 30 分鐘會再問一次，間隔是 `src/shared/update.js` 的 `RETRY_MINUTES`。
 
+GitHub 版的 ID 來自 `tools/build.js` 的 `RELEASE_KEY`。改掉這把公鑰，已經裝過 GitHub 版的人會變成另一個擴充功能、看不到原本的統計。
 
 ## 介面文字和多國語系
 
@@ -95,15 +95,16 @@ GitHub 版的 ID 來自 `tools/build.js` 的 `RELEASE_KEY`。改掉這把公鑰�
 - 新增一種語言：
   1. 加 `_locales/<語言>/messages.json`，`locale_code` 是資料夾名稱，`lang_tag` 是 BCP 47 寫法。
   2. 加到 `src/shared/i18n.js` 的 `i18nLocales()`、`tools/lib/i18n-check.js` 的 `LOCALES`、`src/options/options.js` 的 `LANGUAGE_NAMES`。
-- 版本紀錄（`src/options/changelog.js`）和 GitHub Release 說明只寫繁中、英文、日文，其他語言的介面顯示英文的版本紀錄。
 - 安裝和更新的說明會寫到瀏覽器的按鈕，例如「載入解壓縮」。瀏覽器改名時，先改 `test/unit/browser-labels.test.js` 的表，再照沒過的測試改 `_locales/`、README 和 `tools/lib/project.js`。
+- 版本紀錄（`src/options/changelog.js`）和 GitHub Release 說明只寫繁中、英文、日文，其他語言的介面顯示英文的版本紀錄。
 - `content.js` 只有給開發者看的 console 訊息，那一行寫 `// i18n-ignore` 就不用翻。
 
 ## 檢查和測試
 
 - `node tools/check.js`：檢查版本號、版本紀錄、翻譯、打包清單和程式語法。要打包的程式裡出現 `innerHTML`、`eval` 這類會把字串當成 HTML 或程式執行的寫法也會擋下來，畫面一律用 `textContent`、`createElement` 建。
-- `node --test test/unit/*.test.js`：單元測試，檢查新版和打包。
+- `node --test test/unit/*.test.js`：單元測試，包含領寶箱、記統計、彈出視窗、設定頁、檢查新版、顏色對比和打包。網頁和瀏覽器是假的（`test/unit/fake-dom.js`、`test/unit/fake-browser.js`），跑的是 `src/` 真的程式。
 - `node test/server.js`：手動測試頁，見 README 的「測試」。
+- 單元測試和手動測試頁用同一個假寶箱 `test/fake-chest.js`，行為照 Twitch 網站寫。Twitch 改版時先改它，再看哪些測試沒過。
 
 ## 版本號
 
