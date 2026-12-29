@@ -24,7 +24,7 @@
 1. 下載 `twitch-bonus-claimer-<版本>.zip`，解壓縮到一個之後不會刪掉的資料夾。
 2. 開啟擴充功能頁面：Chrome 輸入 `chrome://extensions`，Edge 輸入 `edge://extensions`。
 3. 打開右上角（Edge 在左下角）的「開發人員模式」。
-4. 按「載入未封裝項目」，選剛才解壓縮的資料夾，也就是有 `manifest.json` 的那一層。
+4. 按「載入解壓縮」（Chrome 叫「載入未封裝項目」），選剛才解壓縮的資料夾，也就是有 `manifest.json` 的那一層。
 5. 建議把擴充功能釘選到工具列，方便查看統計。
 
 有新版時，彈出視窗上方會提示。下載新版、解壓縮到新的資料夾，照一樣的步驟載入就好，領取統計會留著。不要先按「移除」，移除會把統計一起刪掉。
@@ -35,7 +35,7 @@ Firefox 版還沒上架 Firefox 附加元件網站，目前只能暫時載入，
 
 1. 下載 `twitch-bonus-claimer-<版本>-firefox.zip`，不用解壓縮。
 2. 網址列輸入 `about:debugging#/runtime/this-firefox`。
-3. 按「載入暫時附加元件」，選那個 zip。
+3. 按「載入暫用附加元件」，選那個 zip。
 
 Firefox 版不在私密視窗執行。
 

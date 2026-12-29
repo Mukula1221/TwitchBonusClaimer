@@ -9,7 +9,7 @@
 ## 載入開發中的版本
 
 1. 打開擴充功能管理頁（`edge://extensions` 或 `chrome://extensions`），打開「開發人員模式」。
-2. 按「載入解壓縮」，選這個專案的資料夾，也就是有 `manifest.json` 的那一層。
+2. 按「載入解壓縮」（Chrome 叫「載入未封裝項目」），選這個專案的資料夾，也就是有 `manifest.json` 的那一層。
 3. 改了 `src/background/` 或 `src/content/` 之後，在擴充功能管理頁按「重新載入」，開著的 Twitch 分頁也要重新整理。只改彈出視窗或設定頁的話，重新打開那一頁就好。
 
 直接載入專案資料夾的是開發版。開發版的擴充功能 ID 跟資料夾位置綁在一起，跟從 Releases 下載的 GitHub 版是兩個不同的擴充功能，統計不互通。同一個瀏覽器不要同時開著開發版和 GitHub 版，不然兩個都會去點寶箱。
@@ -17,7 +17,7 @@
 Firefox 不能直接載入專案資料夾，因為專案的 `manifest.json` 是 Edge、Chrome 的寫法。要先打包 Firefox 版：
 
 1. 執行 `node tools/build.js firefox`，檔案在 `dist/store/twitch-bonus-claimer-<版本>-firefox.zip`。
-2. Firefox 網址列輸入 `about:debugging#/runtime/this-firefox`，按「載入暫時附加元件」，選那個 zip，不用解壓縮。
+2. Firefox 網址列輸入 `about:debugging#/runtime/this-firefox`，按「載入暫用附加元件」，選那個 zip，不用解壓縮。
 3. 改了程式要重新打包，再按那個附加元件的「重新載入」。關掉 Firefox 後暫時附加元件就會移除，下次要再載入一次。
 
 ## 專案結構
@@ -84,6 +84,8 @@ Firefox 版的設定：
 | 商店版 | 不是載入解壓縮 | 不連 GitHub，商店自己更新 |
 
 GitHub 版的 ID 來自 `tools/build.js` 的 `RELEASE_KEY`。改掉這把公鑰，已經裝過 GitHub 版的人會變成另一個擴充功能、看不到原本的統計。
+每天自動問的時候沒問到（連不上、GitHub 出錯），過 30 分鐘會再問一次，間隔是 `src/shared/update.js` 的 `RETRY_MINUTES`。
+
 
 ## 介面文字和多國語系
 
@@ -93,6 +95,7 @@ GitHub 版的 ID 來自 `tools/build.js` 的 `RELEASE_KEY`。改掉這把公鑰�
   1. 加 `_locales/<語言>/messages.json`，`locale_code` 是資料夾名稱，`lang_tag` 是 BCP 47 寫法。
   2. 加到 `src/shared/i18n.js` 的 `i18nLocales()`、`tools/lib/i18n-check.js` 的 `LOCALES`、`src/options/options.js` 的 `LANGUAGE_NAMES`。
 - 版本紀錄（`src/options/changelog.js`）和 GitHub Release 說明只寫繁中、英文、日文，其他語言的介面顯示英文的版本紀錄。
+- 安裝和更新的說明會寫到瀏覽器的按鈕，例如「載入解壓縮」。瀏覽器改名時，先改 `test/unit/browser-labels.test.js` 的表，再照沒過的測試改 `_locales/`、README 和 `tools/lib/project.js`。
 - `content.js` 只有給開發者看的 console 訊息，那一行寫 `// i18n-ignore` 就不用翻。
 
 ## 檢查和測試

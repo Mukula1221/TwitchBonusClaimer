@@ -178,10 +178,13 @@
     "message": "看這版的說明"
   },
   "opt_update_steps_chromium": {
-    "message": "共下載的 zip 解開，去擴充功能管理頁揤「載入解壓縮」揀彼个資料夾。統計會留咧。"
+    "message": "共下載的 zip 解開，去擴充功能管理頁揤「載入解壓縮」（Chrome 叫「載入未封裝項目」）揀彼个資料夾。統計會留咧。"
   },
   "opt_update_steps_firefox": {
-    "message": "去 about:debugging#/runtime/this-firefox 揤「載入暫時附加元件」，揀下載的 zip。"
+    "message": "去 about:debugging#/runtime/this-firefox 揤「載入暫用附加元件」，揀下載的 zip。"
+  },
+  "opt_update_steps_dev": {
+    "message": "開發版請用 git 更新。若欲改用 GitHub 版，載入下載的新版了後，共這个開發版移除，統計袂綴過去。"
   },
   "opt_update_open_extensions": {
     "message": "拍開擴充功能管理頁"
@@ -204,6 +207,9 @@
   "upd_err_http": {
     "message": "GitHub 回應錯誤（$1）。",
     "description": "$1 is an HTTP status code like 500."
+  },
+  "upd_err_not_found": {
+    "message": "GitHub 頂頭揣無已經發布的版本。"
   },
   "pop_time_minutes_one": {
     "message": "大約 $1 分鐘"

@@ -38,6 +38,14 @@
     upd_err_offline: () => t('upd_err_offline'),
     upd_err_busy: () => t('upd_err_busy'),
     upd_err_http: (status) => t('upd_err_http', status),
+    upd_err_not_found: () => t('upd_err_not_found'),
+  };
+  // 有新版時怎麼更新。開發版跟 GitHub 版是兩個不同的擴充功能，照 GitHub 版的步驟做統計不會留著
+  const STEPS_TEXT = {
+    github: () => t('opt_update_steps_chromium'),
+    firefox: () => t('opt_update_steps_firefox'),
+    dev: () => t('opt_update_steps_dev'),
+    store: () => '',
   };
 
   async function initLanguage() {
@@ -64,33 +72,39 @@
   let status = null;
   let checking = false;
 
+  // 檢查結果那一行的文字和樣式
+  function stateLine({ channel, latest, available, errorKey, errorArg, checkedAt }) {
+    if (checking) return [t('opt_update_checking'), ''];
+    if (channel === 'store') return ['', ''];
+    if (available) return [t('opt_update_available', latest.version), 'available'];
+    if (ERROR_TEXT[errorKey]) return [ERROR_TEXT[errorKey](errorArg), 'failed'];
+    return [checkedAt ? t('opt_update_latest') : t('opt_update_never'), ''];
+  }
+
   function renderUpdate() {
     if (!status) return;
     const { channel, current, latest, available, errorKey, errorArg, checkedAt } = status;
     $('updateCurrent').textContent = t('pop_version', current);
     $('updateChannel').textContent = CHANNEL_TEXT[channel]();
 
+    const [text, className] = stateLine(status);
     const state = $('updateState');
-    state.className = '';
-    if (checking) state.textContent = t('opt_update_checking');
-    else if (channel === 'store') state.textContent = '';
-    else if (available) {
-      state.textContent = t('opt_update_available', latest.version);
-      state.className = 'available';
-    } else if (ERROR_TEXT[errorKey]) {
-      state.textContent = ERROR_TEXT[errorKey](errorArg);
-      state.className = 'failed';
-    } else state.textContent = checkedAt ? t('opt_update_latest') : t('opt_update_never');
+    state.className = className;
+    // 已經知道有新版時，上面那行說有新版，這次沒問到的原因寫在下面一行
+    const failure = className === 'available' && ERROR_TEXT[errorKey] ? ERROR_TEXT[errorKey](errorArg) : '';
+    // 這兩行改了報讀軟體就會唸，沒變時不要重寫，免得同一句唸兩次
+    if (state.textContent !== text) state.textContent = text;
+    if ($('updateError').textContent !== failure) $('updateError').textContent = failure;
     $('updateCheckedAt').textContent = checkedAt && channel !== 'store' ? t('opt_update_checked_at', formatTime(checkedAt)) : '';
 
     $('updateCheckNow').hidden = channel === 'store';
-    $('updateCheckNow').disabled = checking;
+    // 不用 disabled：按鈕一停用，鍵盤的焦點就會跑掉
+    $('updateCheckNow').setAttribute('aria-disabled', String(checking));
 
     $('updateGet').hidden = !available;
     $('updateDownload').hidden = !(available && latest.zipUrl);
     $('updatePage').hidden = !(available && latest.pageUrl);
-    const firefox = TBC.platform.engine() === 'firefox';
-    $('updateSteps').textContent = firefox ? t('opt_update_steps_firefox') : t('opt_update_steps_chromium');
+    $('updateSteps').textContent = STEPS_TEXT[channel]();
     $('updateExtensions').hidden = !TBC.platform.canOpenExtensionsPage();
 
     // 只有 GitHub 版會每天自動問。Firefox 暫時載入和開發版要自己按，商店版由商店更新。
@@ -126,7 +140,8 @@
     $('updateDownload').addEventListener('click', () => status && status.latest && status.latest.zipUrl && chrome.tabs.create({ url: status.latest.zipUrl }));
     $('updatePage').addEventListener('click', () => status && status.latest && status.latest.pageUrl && chrome.tabs.create({ url: status.latest.pageUrl }));
     // chrome:// 的頁面網頁連不過去，擴充功能可以用 tabs.create 開。Edge 會自己轉到 edge://extensions。
-    $('updateExtensions').addEventListener('click', () => chrome.tabs.create({ url: 'chrome://extensions/?id=' + chrome.runtime.id }));
+    // 不要帶 ?id=：Edge 會打開詳細資料頁，那一頁沒有「載入解壓縮」，只有「移除」。
+    $('updateExtensions').addEventListener('click', () => chrome.tabs.create({ url: 'chrome://extensions/' }));
     // 背景程式在別的時間點查到新版時，畫面跟著更新
     chrome.storage.onChanged.addListener((changes, area) => {
       if (area === 'local' && (changes.updateInfo || changes.updateCheck)) refreshUpdate();

@@ -27,7 +27,7 @@ select {
 button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
 
 #updateState.available { color: var(--ok); font-weight: 600; }
-#updateState.failed { color: var(--warn); }
+#updateState.failed, #updateError { color: var(--warn); }
 .get { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
 .get p { margin: 8px 0; }
 .check { display: flex; align-items: center; gap: 6px; margin-top: 12px; }

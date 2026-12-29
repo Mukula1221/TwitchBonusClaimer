@@ -20,7 +20,10 @@
       <div class="row">
         <div class="grow">
           <div><strong id="updateCurrent"></strong> <span id="updateChannel" class="tag"></span></div>
-          <div id="updateState"></div>
+          <div role="status">
+            <div id="updateState"></div>
+            <div id="updateError"></div>
+          </div>
           <div id="updateCheckedAt" class="muted"></div>
         </div>
         <button id="updateCheckNow" type="button" data-i18n="opt_update_check_now">立即檢查</button>

@@ -178,10 +178,13 @@
     "message": "Note di rilascio"
   },
   "opt_update_steps_chromium": {
-    "message": "Estrai lo zip, poi clicca “Carica estensione non pacchettizzata” nella pagina delle estensioni e scegli quella cartella. Le statistiche restano."
+    "message": "Estrai lo zip, poi clicca “Carica estensione non pacchettizzata” (“Carica decompressa” in Edge) nella pagina delle estensioni e scegli quella cartella. Le statistiche restano."
   },
   "opt_update_steps_firefox": {
     "message": "Apri about:debugging#/runtime/this-firefox, clicca “Carica componente aggiuntivo temporaneo…” e scegli lo zip."
+  },
+  "opt_update_steps_dev": {
+    "message": "Aggiorna la versione di sviluppo con git. Per passare alla versione GitHub, carica quella scaricata e poi rimuovi questa. Le statistiche non vengono trasferite."
   },
   "opt_update_open_extensions": {
     "message": "Apri pagina estensioni"
@@ -204,6 +207,9 @@
   "upd_err_http": {
     "message": "GitHub ha restituito un errore ($1).",
     "description": "$1 is an HTTP status code like 500."
+  },
+  "upd_err_not_found": {
+    "message": "Nessuna versione pubblicata trovata su GitHub."
   },
   "pop_time_minutes_one": {
     "message": "Circa $1 minuto"

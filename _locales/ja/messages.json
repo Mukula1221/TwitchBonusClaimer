@@ -178,10 +178,13 @@
     "message": "リリースノート"
   },
   "opt_update_steps_chromium": {
-    "message": "ダウンロードした zip を展開し、拡張機能ページの「パッケージ化されていない拡張機能を読み込む」でそのフォルダーを選びます。統計は残ります。"
+    "message": "ダウンロードした zip を展開し、拡張機能ページの「パッケージ化されていない拡張機能を読み込む」（Edge では「展開して読み込み」）でそのフォルダーを選びます。統計は残ります。"
   },
   "opt_update_steps_firefox": {
     "message": "about:debugging#/runtime/this-firefox を開き、「一時的なアドオンを読み込む」でダウンロードした zip を選びます。"
+  },
+  "opt_update_steps_dev": {
+    "message": "開発版は git で更新してください。GitHub 版に切り替えるときは、ダウンロードした新しい版を読み込んでから、この開発版を削除します。統計は引き継がれません。"
   },
   "opt_update_open_extensions": {
     "message": "拡張機能ページを開く"
@@ -204,6 +207,9 @@
   "upd_err_http": {
     "message": "GitHub がエラーを返しました（$1）。",
     "description": "$1 is an HTTP status code like 500."
+  },
+  "upd_err_not_found": {
+    "message": "GitHub に公開済みのバージョンが見つかりません。"
   },
   "pop_time_minutes_one": {
     "message": "約 $1 分"

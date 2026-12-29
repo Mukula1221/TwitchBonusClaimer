@@ -178,10 +178,13 @@
     "message": "Catatan rilis"
   },
   "opt_update_steps_chromium": {
-    "message": "Ekstrak zip, lalu klik “Muat ekstensi yang belum dikemas” di halaman ekstensi dan pilih folder itu. Statistik tetap ada."
+    "message": "Ekstrak zip, lalu klik “Muat yang belum dibuka” (di Edge “Muat paket dibongkar”) di halaman ekstensi dan pilih folder itu. Statistik tetap ada."
   },
   "opt_update_steps_firefox": {
     "message": "Buka about:debugging#/runtime/this-firefox, klik “Muat Pengaya Sementara…”, lalu pilih zip yang diunduh."
+  },
+  "opt_update_steps_dev": {
+    "message": "Perbarui versi pengembangan dengan git. Untuk beralih ke versi GitHub, muat versi yang diunduh, lalu hapus versi ini. Statistik tidak ikut berpindah."
   },
   "opt_update_open_extensions": {
     "message": "Buka halaman ekstensi"
@@ -204,6 +207,9 @@
   "upd_err_http": {
     "message": "GitHub mengembalikan galat ($1).",
     "description": "$1 is an HTTP status code like 500."
+  },
+  "upd_err_not_found": {
+    "message": "Versi yang dirilis tidak ditemukan di GitHub."
   },
   "pop_time_minutes_one": {
     "message": "Sekitar $1 menit"

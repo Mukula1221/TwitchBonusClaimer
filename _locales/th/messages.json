@@ -178,10 +178,13 @@
     "message": "บันทึกประจำรุ่น"
   },
   "opt_update_steps_chromium": {
-    "message": "แตกไฟล์ zip ที่ดาวน์โหลด แล้วกด “โหลดส่วนขยายที่คลายการแพ็ก” ในหน้าส่วนขยายและเลือกโฟลเดอร์นั้น สถิติจะยังอยู่"
+    "message": "แตกไฟล์ zip ที่ดาวน์โหลด แล้วกด “โหลดส่วนขยายที่แตกไฟล์แล้ว” (ใน Edge คือ “โหลดและแยกออก”) ในหน้าส่วนขยายและเลือกโฟลเดอร์นั้น สถิติจะยังอยู่"
   },
   "opt_update_steps_firefox": {
     "message": "เปิด about:debugging#/runtime/this-firefox กด “โหลดส่วนเสริมชั่วคราว…” แล้วเลือกไฟล์ zip ที่ดาวน์โหลด"
+  },
+  "opt_update_steps_dev": {
+    "message": "อัปเดตเวอร์ชันพัฒนาด้วย git หากต้องการเปลี่ยนไปใช้เวอร์ชัน GitHub ให้โหลดเวอร์ชันที่ดาวน์โหลดมา แล้วลบเวอร์ชันนี้ สถิติจะไม่ย้ายไปด้วย"
   },
   "opt_update_open_extensions": {
     "message": "เปิดหน้าส่วนขยาย"
@@ -204,6 +207,9 @@
   "upd_err_http": {
     "message": "GitHub ตอบกลับข้อผิดพลาด ($1)",
     "description": "$1 is an HTTP status code like 500."
+  },
+  "upd_err_not_found": {
+    "message": "ไม่พบเวอร์ชันที่เผยแพร่บน GitHub"
   },
   "pop_time_minutes_one": {
     "message": "ประมาณ $1 นาที"

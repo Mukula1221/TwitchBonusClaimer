@@ -125,6 +125,16 @@ test('checkUpdate 收到不是 JSON 的回應時存 upd_err_bad_reply', async ()
   assert.equal(store.updateInfo.errorKey, 'upd_err_bad_reply');
 });
 
+test('checkUpdate 遇到 404 時存 upd_err_not_found，之前知道的新版也下載不到了，不留著', async () => {
+  const { update, store } = loadUpdate({
+    store: { updateInfo: { checkedAt: 1, latest: { version: '1.2.5', publishedAt: 1, pageUrl: '', zipUrl: '' }, errorKey: '' } },
+    fetch: async () => ({ status: 404, ok: false, json: async () => ({ message: 'Not Found' }) }),
+  });
+  await update.checkUpdate();
+  assert.equal(store.updateInfo.errorKey, 'upd_err_not_found');
+  assert.equal(store.updateInfo.latest, null);
+});
+
 test('商店版不連 GitHub', async () => {
   let called = false;
   const { update } = loadUpdate({

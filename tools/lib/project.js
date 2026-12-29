@@ -76,9 +76,9 @@ const RELEASE_TEXT = {
     notes: '要注意',
     install: '安裝或更新',
     steps: (zip, firefoxZip, storeZip) => [
-      'Edge、Chrome：下載下面的 `' + zip + '`，解壓縮後在擴充功能管理頁打開「開發人員模式」，按「載入解壓縮」選那個資料夾。',
+      'Edge、Chrome：下載下面的 `' + zip + '`，解壓縮後在擴充功能管理頁打開「開發人員模式」，按「載入解壓縮」（Chrome 叫「載入未封裝項目」）選那個資料夾。',
       '已經裝過 GitHub 版的話，照一樣的步驟載入新版，領取統計和設定會留著。',
-      'Firefox：下載下面的 `' + firefoxZip + '`，在 `about:debugging#/runtime/this-firefox` 按「載入暫時附加元件」選那個 zip。關掉 Firefox 就會移除，下次要再載入。',
+      'Firefox：下載下面的 `' + firefoxZip + '`，在 `about:debugging#/runtime/this-firefox` 按「載入暫用附加元件」選那個 zip。關掉 Firefox 就會移除，下次要再載入。',
       '`' + storeZip + '` 是上傳到 Chrome、Edge 商店用的，自己安裝請用上面的檔案。',
     ],
     readme: ['README.md', '#安裝', '完整步驟：'],
@@ -100,7 +100,7 @@ const RELEASE_TEXT = {
     notes: '注意',
     install: 'インストールと更新',
     steps: (zip, firefoxZip, storeZip) => [
-      'Edge、Chrome：下の `' + zip + '` をダウンロードして展開します。拡張機能ページで「デベロッパーモード」をオンにし、「パッケージ化されていない拡張機能を読み込む」でそのフォルダーを選びます。',
+      'Edge、Chrome：下の `' + zip + '` をダウンロードして展開します。拡張機能ページで「デベロッパー モード」（Edge では「開発者モード」）をオンにし、「パッケージ化されていない拡張機能を読み込む」（Edge では「展開して読み込み」）でそのフォルダーを選びます。',
       'GitHub 版をすでに使っている場合も同じ手順で読み込みます。統計と設定はそのまま残ります。',
       'Firefox：下の `' + firefoxZip + '` をダウンロードし、`about:debugging#/runtime/this-firefox` で「一時的なアドオンを読み込む」を押してその zip を選びます。Firefox を閉じると削除されるため、次回また読み込む必要があります。',
       '`' + storeZip + '` は Chrome と Edge のストアにアップロードするためのものです。自分でインストールするときは上のファイルを使ってください。',

@@ -178,10 +178,13 @@
     "message": "릴리스 노트"
   },
   "opt_update_steps_chromium": {
-    "message": "다운로드한 zip의 압축을 풀고 확장 프로그램 페이지에서 \"압축해제된 확장 프로그램을 로드합니다\"를 눌러 그 폴더를 선택하세요. 통계는 유지됩니다."
+    "message": "다운로드한 zip의 압축을 풀고 확장 프로그램 페이지에서 \"압축해제된 확장 프로그램 로드\"(Edge는 \"압축 풀린 파일 로드\")를 눌러 그 폴더를 선택하세요. 통계는 유지됩니다."
   },
   "opt_update_steps_firefox": {
     "message": "about:debugging#/runtime/this-firefox를 열고 \"임시 부가 기능 로드\"를 눌러 다운로드한 zip을 선택하세요."
+  },
+  "opt_update_steps_dev": {
+    "message": "개발 버전은 git으로 업데이트하세요. GitHub 버전으로 바꾸려면 다운로드한 새 버전을 로드한 뒤 이 개발 버전을 삭제하세요. 통계는 옮겨지지 않습니다."
   },
   "opt_update_open_extensions": {
     "message": "확장 프로그램 페이지 열기"
@@ -204,6 +207,9 @@
   "upd_err_http": {
     "message": "GitHub에서 오류를 반환했습니다($1).",
     "description": "$1 is an HTTP status code like 500."
+  },
+  "upd_err_not_found": {
+    "message": "GitHub에서 배포된 버전을 찾을 수 없습니다."
   },
   "pop_time_minutes_one": {
     "message": "약 $1분"

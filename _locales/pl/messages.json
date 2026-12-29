@@ -178,10 +178,13 @@
     "message": "Informacje o wersji"
   },
   "opt_update_steps_chromium": {
-    "message": "Rozpakuj plik, kliknij „Załaduj rozpakowane” na stronie rozszerzeń i wybierz ten folder. Statystyki zostaną."
+    "message": "Rozpakuj plik, kliknij „Załaduj rozpakowane” (w Edge „Załaduj nierozpakowane”) na stronie rozszerzeń i wybierz ten folder. Statystyki zostaną."
   },
   "opt_update_steps_firefox": {
-    "message": "Otwórz about:debugging#/runtime/this-firefox, kliknij „Załaduj tymczasowy dodatek…” i wybierz pobrany plik zip."
+    "message": "Otwórz about:debugging#/runtime/this-firefox, kliknij „Tymczasowo wczytaj dodatek…” i wybierz pobrany plik zip."
+  },
+  "opt_update_steps_dev": {
+    "message": "Wersję deweloperską aktualizuj przez git. Aby przejść na wersję z GitHub, załaduj pobraną wersję, a potem usuń tę. Statystyki nie zostaną przeniesione."
   },
   "opt_update_open_extensions": {
     "message": "Otwórz stronę rozszerzeń"
@@ -204,6 +207,9 @@
   "upd_err_http": {
     "message": "GitHub zwrócił błąd ($1).",
     "description": "$1 is an HTTP status code like 500."
+  },
+  "upd_err_not_found": {
+    "message": "Nie znaleziono opublikowanej wersji na GitHub."
   },
   "pop_time_minutes_one": {
     "message": "Około $1 minuty"

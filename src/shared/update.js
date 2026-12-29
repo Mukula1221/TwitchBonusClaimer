@@ -20,6 +20,8 @@
 
   const UPDATE_TIMEOUT_MS = 15000;
   const DAY_MS = 24 * 60 * 60 * 1000;
+  // 沒問到（連不上、GitHub 出錯）時，隔幾分鐘再問一次
+  const RETRY_MINUTES = 30;
   const SEMVER = /^\d+\.\d+\.\d+$/;
 
   // 自己載入的版本：用 ID 認出是哪一種、有新版時下載 Releases 上的哪個檔、會不會每天自動問。
@@ -33,13 +35,6 @@
     firefox: { id: FIREFOX_ID, zip: (version) => 'twitch-bonus-claimer-' + version + '-firefox.zip', autoCheck: false },
     dev: { id: null, zip: (version) => 'twitch-bonus-claimer-' + version + '.zip', autoCheck: false },
   };
-
-  let updateApi = UPDATE_API;
-
-  // 測試換成本機的假 GitHub，給 null 換回來
-  function useUpdateApi(url) {
-    updateApi = url || UPDATE_API;
-  }
 
   // 錯誤帶的是翻譯 key，畫面顯示時再翻。背景程式不用知道使用者選的語言。
   function updateError(key, arg = '') {
@@ -106,14 +101,15 @@
     const { updateInfo } = await chrome.storage.local.get('updateInfo');
     const info = { checkedAt: Date.now(), latest: null, errorKey: '', errorArg: '' };
     try {
-      const res = await fetch(updateApi, {
+      const res = await fetch(UPDATE_API, {
         headers: { Accept: 'application/vnd.github+json' },
         credentials: 'omit',
         cache: 'no-store',
         signal: AbortSignal.timeout(UPDATE_TIMEOUT_MS),
       });
-      // 404 是還沒發布過正式版，或 repo 不是公開的
-      if (res.status !== 404) {
+      // 404 是還沒發布過正式版，或 repo 不是公開的。之前知道的新版也下載不到了，不留著
+      if (res.status === 404) info.errorKey = 'upd_err_not_found';
+      else {
         if (res.status === 403 || res.status === 429) throw updateError('upd_err_busy');
         if (!res.ok) throw updateError('upd_err_http', String(res.status));
         info.latest = parseRelease(await res.json(), channel);
@@ -124,9 +120,10 @@
       info.latest = (updateInfo && updateInfo.latest) || null;
     }
     await chrome.storage.local.set({ updateInfo: info });
+    return info;
   }
 
-  // 設定頁連按「立即檢查」、背景程式剛好也在問的時候，共用同一次
+  // 同一頁連按「立即檢查」時共用同一次。設定頁和背景程式各載入一份這個檔，剛好同時檢查的話會各問一次
   let updateRun = null;
 
   function checkUpdate() {
@@ -163,13 +160,18 @@
     };
   }
 
+  // 過一陣子再問可能就問得到的錯誤。找不到發布的版本不算，早點再問也一樣
+  const worthRetry = (info) => Boolean(info.errorKey) && info.errorKey !== 'upd_err_not_found';
+
   // 背景程式每次醒來都看一次，距離上次檢查超過一天才問。關機、瀏覽器沒開錯過的，下次醒來就補。
+  // 上次沒問到的話不用等一天，過 RETRY_MINUTES 就再問。回傳 true 代表這次沒問到，要排時間再問。
   async function updateTick() {
-    if (!(await autoCheckEnabled()) || !autoChecks(await releaseChannel())) return;
+    if (!(await autoCheckEnabled()) || !autoChecks(await releaseChannel())) return false;
     const { updateInfo } = await chrome.storage.local.get('updateInfo');
-    if (updateInfo && Math.abs(Date.now() - updateInfo.checkedAt) < DAY_MS) return;
-    await checkUpdate();
+    const wait = updateInfo && worthRetry(updateInfo) ? RETRY_MINUTES * 60 * 1000 : DAY_MS;
+    if (updateInfo && Math.abs(Date.now() - updateInfo.checkedAt) < wait) return false;
+    return worthRetry(await checkUpdate());
   }
 
-  TBC.update = { UPDATE_REPO, REPO_URL, RELEASE_ID, FIREFOX_ID, CHANNELS, compareVersions, releaseUrl, parseRelease, releaseChannel, checkUpdate, updateStatus, updateTick, useUpdateApi };
+  TBC.update = { UPDATE_REPO, REPO_URL, RELEASE_ID, FIREFOX_ID, CHANNELS, RETRY_MINUTES, SEMVER, compareVersions, releaseUrl, parseRelease, releaseChannel, checkUpdate, updateStatus, updateTick };
 })();
