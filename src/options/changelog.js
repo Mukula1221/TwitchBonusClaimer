@@ -8,6 +8,47 @@
   const TBC = (globalThis.TBC ??= {});
   TBC.changelog = [
     {
+      version: '1.2.1',
+      date: '2026-12-29',
+      items: {
+        zh_TW: [
+          '領取失敗不再算進次數。兩個分頁同時領到時，兩次都會記。',
+          '在 Twitch 的「瀏覽」「設定」這類頁面，彈出視窗不再當成實況台。管理員在「跳出聊天視窗」領到的寶箱會記到正確的實況台，網址大小寫不同的同一台會併在一起。',
+          '認得 Twitch 全部 30 種介面語言的寶箱按鈕。',
+          '「重設統計」連點兩下不會再直接清掉統計。',
+          '彈出視窗列出所有領過的實況台，「重設統計」和「設定」固定在最下面。停留超過一小時改用小時顯示。',
+          '更新步驟寫的按鈕名稱，跟 Chrome、Edge、Firefox 現在的一樣。在 Edge 按「打開擴充功能管理頁」，會到有「載入解壓縮」的那一頁。',
+          '檢查新版時連不上 GitHub，過 30 分鐘會再問一次。找不到發布的版本時，不再說已經是最新版。',
+          '調整顏色，淺色和深色模式的字都更清楚。',
+        ],
+        en: [
+          'Failed claims no longer count. When two tabs claim at the same moment, both are counted.',
+          'The popup no longer shows Twitch pages like Browse and Settings as a channel. Claims from a moderator’s “Popout Chat” go to the right channel, and the same channel with different letter case is counted as one.',
+          'Recognizes the chest button in all 30 languages Twitch offers.',
+          'Double-clicking “Reset stats” no longer erases your stats right away.',
+          'The popup lists every channel you’ve claimed on and keeps “Reset stats” and “Settings” at the bottom. Stays over an hour are shown in hours.',
+          'The update steps use the button names Chrome, Edge, and Firefox show today. In Edge, “Open extensions page” opens the page that has “Load unpacked”.',
+          'If an update check can’t reach GitHub, it tries again after 30 minutes. If no published version is found, it no longer says you’re up to date.',
+          'Adjusted colors so text is easier to read in light and dark mode.',
+        ],
+        ja: [
+          '受け取りに失敗したときは、回数に数えなくなりました。2 つのタブで同時に受け取ったときは、両方数えます。',
+          'Twitch の「コンテンツを探す」や「設定」などのページを、チャンネルとして表示しなくなりました。モデレーターが「チャットをポップアウト」で受け取った分は正しいチャンネルに数え、大文字と小文字だけが違う同じチャンネルは 1 つにまとめます。',
+          'Twitch の 30 言語すべてで、宝箱のボタンを見分けられます。',
+          '「統計をリセット」をダブルクリックしても、すぐには消えなくなりました。',
+          'ポップアップに、受け取ったことのあるチャンネルをすべて表示します。「統計をリセット」と「設定」はいつも下に表示します。1 時間を超える滞在は時間で表示します。',
+          '更新手順のボタン名を、今の Chrome、Edge、Firefox の表示に合わせました。Edge で「拡張機能ページを開く」を押すと、「展開して読み込み」のあるページが開きます。',
+          'アップデートの確認で GitHub につながらないときは、30 分後にもう一度確認します。公開されたバージョンが見つからないときに、最新版と表示しなくなりました。',
+          '文字が読みやすいように、ライトモードとダークモードの色を調整しました。',
+        ],
+      },
+      notes: {
+        zh_TW: ['舊版另外存了最近 30 筆領取紀錄，沒有畫面在用，更新後會自動刪掉。領取次數不受影響。'],
+        en: ['Earlier versions also kept your last 30 claims, which no screen used. They’re deleted after you update. Your claim counts stay the same.'],
+        ja: ['以前のバージョンは直近 30 件の受け取り記録も保存していましたが、どの画面でも使っていないため、更新後に削除します。受け取り回数はそのままです。'],
+      },
+    },
+    {
       version: '1.2.0',
       date: '2026-12-11',
       items: {

@@ -7,14 +7,30 @@
   // 寶箱圖示的 class，不受介面語言影響，是主要的判斷依據。
   const BONUS_ICON_SELECTOR = '.claimable-bonus__icon';
   // 備用判斷：按鈕的 aria-label 會隨介面語言改變，只在點數區塊內比對，避免誤點其他按鈕。
-  const BONUS_LABELS = ['Claim Bonus', '領取', '领取']; // i18n-ignore：比對 Twitch 網頁上的按鈕文字
+  // 疊在影片上的聊天室，寶箱沒有上面那個 class，只能靠文字認。這些是 Twitch 網站 30 種語言的「Claim Bonus」（2026-12-29）。
+  const BONUS_LABELS = [
+    'Claim Bonus', '領取', '领取', 'ボーナスを受け取る', // i18n-ignore：比對 Twitch 網頁上的按鈕文字
+    '보너스 받기', 'Bonus einfordern', 'Récupérer un bonus', 'Reclamar bonificación', 'Reclamar bono', 'Resgatar Bônus', 'Receber bónus',
+    'Riscatta bonus', 'Получить бонус', 'Odbierz bonus', 'Bonusu al', 'เคลมโบนัส', 'Nhận thưởng', 'Bonus claimen', 'Hämta bonus', 'Få bonus',
+    'Motta bonus', 'Lunasta bonus', 'Vyzvednout bonus', 'Vyzdvihnúť bonus', 'Bónusz igénylése', 'Obține bonusul', 'Получаване на бонус',
+    'Забрати бонус', 'Διεκδίκηση μπόνους', 'المطالبة بالمكافأة',
+  ];
+  // 網址第一段是這些字時是 Twitch 自己的頁面，不是實況台。照 Twitch 網站的路由表列的（2026-12-29）。
+  // 帳號只有英數字和底線，有連字號的（例如 annual-recap）不用列。
+  const SITE_PAGES = new Set(
+    (
+      'activate auth beta bits broadcast charity collab collections creative directory downloads drops event extensions feed following giftcard gl hi home ' +
+      'inventory jobs legal login lootcave music p partner payments prime privacy products profile rivals search settings signup sponsorships store stream subs ' +
+      'subscriptions team teams turbo unsubscribe upload user videos wallet'
+    ).split(' '),
+  );
 
   const CLICK_DELAY_MIN = 800; // 看到寶箱後隨機等一下再點，比較像真人
   const CLICK_DELAY_MAX = 2500;
-  const CONFIRM_TIMEOUT = 6000; // 點下去後等寶箱消失才算領到
-  const RETRY_AFTER_FAIL = 30000; // 點了沒反應就先休息，免得一直狂點；換台會重新計算
+  const CONFIRM_TIMEOUT = 6000; // 點下去這麼久都沒反應，就當作沒點到
+  const RESPONSE_TIMEOUT = 30000; // Twitch 收到後會先停用按鈕，最多等它回應這麼久
+  const RETRY_AFTER_FAIL = 30000; // 沒領到就先休息，免得一直狂點；換台會重新計算
   const BACKUP_INTERVAL = 10000; // 背景分頁的畫面更新可能變慢，定時再檢查一次
-  const HISTORY_LIMIT = 30;
 
   let enabled = true;
   let busy = false; // 正在等待點擊或確認結果時，不重複觸發
@@ -44,6 +60,10 @@
     return getComputedStyle(el).visibility !== 'hidden';
   }
 
+  function hasIcon(el) {
+    return el.matches(BONUS_ICON_SELECTOR) || Boolean(el.querySelector(BONUS_ICON_SELECTOR));
+  }
+
   function findBonusButtons() {
     const found = new Set();
     for (const icon of document.querySelectorAll(BONUS_ICON_SELECTOR)) found.add(icon.closest('button') || icon);
@@ -56,11 +76,13 @@
     return [...found].filter((el) => isVisible(el) && !el.disabled);
   }
 
-  // 網址第一段就是實況主帳號；彈出式聊天室是 /popout/<帳號>/chat。
+  // 網址第一段就是實況主帳號；彈出式聊天室是 /popout/<帳號>/chat，管理員的是 /popout/moderator/<帳號>/chat。
+  // Twitch 不分大小寫，/Shroud 和 /shroud 是同一台，一律轉成小寫。
   function currentChannel() {
-    const parts = location.pathname.split('/').filter(Boolean);
-    if (parts[0] === 'popout' || parts[0] === 'embed' || parts[0] === 'moderator') return parts[1] || '';
-    return parts[0] || '';
+    const parts = location.pathname.toLowerCase().split('/').filter(Boolean);
+    while (['popout', 'embed', 'moderator'].includes(parts[0])) parts.shift();
+    const name = parts[0] || '';
+    return /^\w+$/.test(name) && !SITE_PAGES.has(name) ? name : '';
   }
 
   // 換台後重新計算停留時間，也取消上一台留下的重試等待。
@@ -77,48 +99,57 @@
     return new Promise((resolve) => setTimeout(resolve, ms));
   }
 
-  // 點下去的那顆按鈕消失或被藏起來，才算領到。
-  async function waitUntilGone(btn) {
-    const deadline = Date.now() + CONFIRM_TIMEOUT;
-    do {
-      await sleep(300);
-      if (!findBonusButtons().includes(btn)) return true;
-    } while (Date.now() < deadline);
-    return false;
+  // 看點下去之後的結果：claimed 領到、failed Twitch 說失敗、stuck 沒反應。
+  // Twitch 會先停用按鈕等回應。領到時恢復、淡出；失敗時恢復、拿掉寶箱圖示變成紅色，2 秒後一樣會消失。
+  // 所以不能看到按鈕消失就算領到，要看恢復的那一刻圖示還在不在。
+  function waitForResult(btn) {
+    const hadIcon = hasIcon(btn);
+    const startedAt = Date.now();
+    let received = false; // 按鈕停用過，代表 Twitch 收到了
+    return new Promise((resolve) => {
+      const look = () => {
+        const waited = Date.now() - startedAt;
+        let result = '';
+        if (btn.isConnected && hadIcon && !hasIcon(btn)) result = 'failed';
+        else if (btn.isConnected && btn.disabled) {
+          received = true;
+          if (waited > RESPONSE_TIMEOUT) result = 'stuck';
+        } else if (received || !isVisible(btn)) result = 'claimed';
+        else if (waited > CONFIRM_TIMEOUT) result = 'stuck';
+        if (!result) return;
+        watcher.disconnect();
+        clearInterval(timer);
+        resolve(result);
+      };
+      // 失敗的樣子只留 2 秒，而背景分頁的計時器可能一分鐘才跑一次，所以按鈕一變就要看
+      const watcher = new MutationObserver(look);
+      watcher.observe(btn, { attributes: true, attributeFilter: ['class', 'disabled'], subtree: true });
+      const timer = setInterval(look, 300);
+    });
   }
 
+  // 統計由背景程式寫，見 src/background/stats.js
   async function recordClaim(channel) {
     if (!contextAlive()) return;
-    const { stats = {}, history = [] } = await chrome.storage.local.get(['stats', 'history']);
-    const now = Date.now();
-    const channels = stats.channels || {};
-    if (channel) channels[channel] = (channels[channel] || 0) + 1;
-    await chrome.storage.local.set({
-      stats: {
-        total: (stats.total || 0) + 1,
-        lastClaimAt: now,
-        lastChannel: channel,
-        since: stats.since || now,
-        channels,
-      },
-      history: [{ channel, at: now }, ...history].slice(0, HISTORY_LIMIT),
-    });
+    await chrome.runtime.sendMessage({ type: 'claim', channel, at: Date.now() });
   }
 
   async function claim(btn) {
     busy = true;
     try {
       await sleep(CLICK_DELAY_MIN + Math.random() * (CLICK_DELAY_MAX - CLICK_DELAY_MIN));
-      // 等待期間可能被關閉、換台，或按鈕被 Twitch 重繪成新的元素，交給下一輪重新找。
-      if (!enabled || !isVisible(btn)) return;
+      // 等待期間可能被關閉、換台、使用者自己點了，或按鈕被 Twitch 重繪成新的元素，交給下一輪重新找。
+      if (!enabled || btn.disabled || !isVisible(btn)) return;
       const channel = currentChannel();
+      const outcome = waitForResult(btn); // 先開始看再點，才看得到按下去那一刻的變化
       btn.click();
       log('點擊寶箱', channel); // i18n-ignore：給開發者看的
-      if (await waitUntilGone(btn)) {
+      const result = await outcome;
+      if (result === 'claimed') {
         log('領取成功', channel); // i18n-ignore：給開發者看的
         await recordClaim(channel);
       } else {
-        log('寶箱還在，稍後再試'); // i18n-ignore：給開發者看的
+        log('沒有領到，稍後再試', result); // i18n-ignore：給開發者看的
         retryAt = Date.now() + RETRY_AFTER_FAIL;
       }
     } catch (err) {

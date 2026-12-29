@@ -56,14 +56,23 @@ h2 { margin: 14px 0 6px; font-size: 13px; }
 #channels a:hover { color: var(--accent); }
 #channels .count { color: var(--muted); font-variant-numeric: tabular-nums; }
 
+/* 看過的台一多，內容會超過瀏覽器給彈出視窗的高度（600px）。最下面這塊固定住，不用捲就按得到「重設統計」和「設定」 */
+.bottom {
+  position: sticky;
+  bottom: 0;
+  margin: 8px -16px -12px;
+  padding: 8px 16px 12px;
+  background: var(--bg);
+}
+/* 用 Tab 移到下面的連結時，捲動要扣掉 .bottom 的高度，才不會被蓋住 */
+html { scroll-padding-bottom: 84px; }
 footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-top: 12px;
 }
-button.confirm { background: #e5484d; border-color: #e5484d; color: #fff; }
+button.confirm { background: var(--danger); border-color: var(--danger); color: var(--danger-fg); }
 
 .switch { position: relative; display: inline-block; width: 38px; height: 22px; flex: none; }
 .switch input { opacity: 0; width: 0; height: 0; }
@@ -82,7 +91,7 @@ button.confirm { background: #e5484d; border-color: #e5484d; color: #fff; }
   top: 3px;
   width: 16px;
   height: 16px;
-  background: #fff;
+  background: var(--knob);
   border-radius: 50%;
   transition: transform 0.15s;
 }

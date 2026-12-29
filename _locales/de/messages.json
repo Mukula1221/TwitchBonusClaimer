@@ -178,10 +178,13 @@
     "message": "Versionshinweise"
   },
   "opt_update_steps_chromium": {
-    "message": "Entpacke die ZIP-Datei, klicke auf der Erweiterungsseite auf „Entpackte Erweiterung laden“ und wähle den Ordner. Die Statistik bleibt erhalten."
+    "message": "Entpacke die ZIP-Datei, klicke auf der Erweiterungsseite auf „Entpackte Erweiterung laden“ (in Edge „Entpackte Dateien laden“) und wähle den Ordner. Die Statistik bleibt erhalten."
   },
   "opt_update_steps_firefox": {
     "message": "Öffne about:debugging#/runtime/this-firefox, klicke auf „Temporäres Add-on laden…“ und wähle die ZIP-Datei."
+  },
+  "opt_update_steps_dev": {
+    "message": "Aktualisiere die Entwicklerversion mit git. Um zur GitHub-Version zu wechseln, lade die heruntergeladene Version und entferne danach diese hier. Die Statistik wird nicht übernommen."
   },
   "opt_update_open_extensions": {
     "message": "Erweiterungsseite öffnen"
@@ -204,6 +207,9 @@
   "upd_err_http": {
     "message": "GitHub hat einen Fehler gemeldet ($1).",
     "description": "$1 is an HTTP status code like 500."
+  },
+  "upd_err_not_found": {
+    "message": "Auf GitHub wurde keine veröffentlichte Version gefunden."
   },
   "pop_time_minutes_one": {
     "message": "Etwa $1 Minute"

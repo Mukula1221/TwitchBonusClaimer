@@ -178,10 +178,13 @@
     "message": "Ghi chú phát hành"
   },
   "opt_update_steps_chromium": {
-    "message": "Giải nén tệp zip, rồi nhấn “Tải tiện ích đã giải nén” trên trang tiện ích và chọn thư mục đó. Thống kê vẫn giữ nguyên."
+    "message": "Giải nén tệp zip, rồi nhấn “Tải tiện ích đã giải nén” (trên Edge là “Tải phần mở rộng đã giải nén”) trên trang tiện ích và chọn thư mục đó. Thống kê vẫn giữ nguyên."
   },
   "opt_update_steps_firefox": {
     "message": "Mở about:debugging#/runtime/this-firefox, nhấn “Tải tiện ích tạm thời…” và chọn tệp zip đã tải."
+  },
+  "opt_update_steps_dev": {
+    "message": "Hãy cập nhật bản phát triển bằng git. Muốn chuyển sang bản GitHub, hãy nạp bản đã tải xuống rồi gỡ bản này. Thống kê sẽ không được chuyển sang."
   },
   "opt_update_open_extensions": {
     "message": "Mở trang tiện ích"
@@ -204,6 +207,9 @@
   "upd_err_http": {
     "message": "GitHub trả về lỗi ($1).",
     "description": "$1 is an HTTP status code like 500."
+  },
+  "upd_err_not_found": {
+    "message": "Không tìm thấy phiên bản đã phát hành trên GitHub."
   },
   "pop_time_minutes_one": {
     "message": "Khoảng $1 phút"

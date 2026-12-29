@@ -4,20 +4,15 @@ const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
 const FILES = require('./files');
-const { ROOT, CHANGELOG_JS, readManifest, readChangelog, packageFiles, renderChangelogMd } = require('./lib/project');
+const { ROOT, CHANGELOG_JS, readManifest, loadBrowserScript, readChangelog, packageFiles, renderChangelogMd } = require('./lib/project');
 const { LOCALES, CHANGELOG_LOCALES, checkMessages, checkLocaleLists, usedKeys, untranslatedInJs, checkHtml } = require('./lib/i18n-check');
 const { checkGlobals } = require('./lib/globals-check');
 const { targetManifest, TARGETS } = require('./build');
 
-const problems = [];
-const SEMVER = /^\d+\.\d+\.\d+$/;
+// 版本號的格式和新舊，跟檢查新版用同一套
+const { SEMVER, compareVersions } = loadBrowserScript('src/shared/update.js').update;
 
-function compareVersions(a, b) {
-  const x = a.split('.').map(Number);
-  const y = b.split('.').map(Number);
-  for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] - y[i];
-  return 0;
-}
+const problems = [];
 
 // Windows 的 git 可能把換行換成 CRLF，比對前先統一
 const readText = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8').replace(/\r\n/g, '\n');

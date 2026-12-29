@@ -80,6 +80,13 @@
     return Number(n).toLocaleString(formatLang());
   }
 
+  // 「3 小時 7 分鐘」這種寫法。單位和單複數由瀏覽器照介面語言產生，不用翻譯
+  function formatDuration(minutes) {
+    const part = (value, unit) => new Intl.NumberFormat(formatLang(), { style: 'unit', unit, unitDisplay: 'long' }).format(value);
+    const hours = part(Math.floor(minutes / 60), 'hour');
+    return minutes % 60 ? hours + ' ' + part(minutes % 60, 'minute') : hours;
+  }
+
   // 改用指定語言的翻譯。locale 是 null、或跟瀏覽器挑的一樣時，回到 chrome.i18n。
   function useLocale(locale, messages) {
     const forced = locale && messages && locale !== browserLocale();
@@ -118,7 +125,7 @@
   }
 
   // 只在擴充功能自己的頁面自動套用。content.js 跑在 Twitch 的網頁上，不載入這個檔。
-  // 測試頁（popup-preview.html）不是擴充功能頁面，由測試頁自己呼叫 applyI18n。
+  // 測試頁（test/preview.html）不是擴充功能頁面，由測試頁自己呼叫 applyI18n。
   if (TBC.platform.isExtensionPage()) {
     const remembered = localStorage.getItem('tbc.uiLanguage');
     if (i18nLocales().includes(remembered) && remembered !== browserLocale()) {
@@ -138,5 +145,5 @@
     });
   }
 
-  TBC.i18n = { i18nLocales, fillMessage, t, hasMessage, tn, browserLocale, uiLocale, pickLocale, uiLang, formatLang, formatNumber, useLocale, chosenLocale, rememberLocale, localeUrl, applyI18n };
+  TBC.i18n = { i18nLocales, fillMessage, t, hasMessage, tn, browserLocale, uiLocale, pickLocale, uiLang, formatLang, formatNumber, formatDuration, useLocale, chosenLocale, rememberLocale, localeUrl, applyI18n };
 })();

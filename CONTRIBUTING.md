@@ -4,12 +4,12 @@
 
 - Edge 或 Chrome，版本 108 以上。
 - 要測 Firefox 版的話，Firefox 140 以上。
-- Node.js 22 以上。只用來跑檢查、測試和打包，不用 `npm install`，也沒有要裝的套件。
+- Node.js 22.2 以上。只用來跑檢查、測試和打包，不用 `npm install`，也沒有要裝的套件。
 
 ## 載入開發中的版本
 
 1. 打開擴充功能管理頁（`edge://extensions` 或 `chrome://extensions`），打開「開發人員模式」。
-2. 按「載入解壓縮」，選這個專案的資料夾，也就是有 `manifest.json` 的那一層。
+2. 按「載入解壓縮」（Chrome 叫「載入未封裝項目」），選這個專案的資料夾，也就是有 `manifest.json` 的那一層。
 3. 改了 `src/background/` 或 `src/content/` 之後，在擴充功能管理頁按「重新載入」，開著的 Twitch 分頁也要重新整理。只改彈出視窗或設定頁的話，重新打開那一頁就好。
 
 直接載入專案資料夾的是開發版。開發版的擴充功能 ID 跟資料夾位置綁在一起，跟從 Releases 下載的 GitHub 版是兩個不同的擴充功能，統計不互通。同一個瀏覽器不要同時開著開發版和 GitHub 版，不然兩個都會去點寶箱。
@@ -17,7 +17,7 @@
 Firefox 不能直接載入專案資料夾，因為專案的 `manifest.json` 是 Edge、Chrome 的寫法。要先打包 Firefox 版：
 
 1. 執行 `node tools/build.js firefox`，檔案在 `dist/store/twitch-bonus-claimer-<版本>-firefox.zip`。
-2. Firefox 網址列輸入 `about:debugging#/runtime/this-firefox`，按「載入暫時附加元件」，選那個 zip，不用解壓縮。
+2. Firefox 網址列輸入 `about:debugging#/runtime/this-firefox`，按「載入暫用附加元件」，選那個 zip，不用解壓縮。
 3. 改了程式要重新打包，再按那個附加元件的「重新載入」。關掉 Firefox 後暫時附加元件就會移除，下次要再載入一次。
 
 ## 專案結構
@@ -28,7 +28,8 @@ _locales/<語言>/messages.json  介面文字，17 種語言
 icons/                        圖示，用 node tools/make-icons.js 產生
 src/
   background/background.js    背景程式，每天叫一次檢查新版
-  content/content.js          在 Twitch 頁面上找寶箱、點下去、記統計
+    stats.js                  記領取統計，Twitch 分頁領到時通知它
+  content/content.js          在 Twitch 頁面上找寶箱、點下去
   popup/                      工具列彈出視窗
   options/                    設定頁：語言、檢查新版、版本紀錄
     changelog.js              每一版改了什麼
@@ -83,6 +84,8 @@ Firefox 版的設定：
 | 開發版 | 載入解壓縮，ID 是其他的 | 按「立即檢查」才問 |
 | 商店版 | 不是載入解壓縮 | 不連 GitHub，商店自己更新 |
 
+每天自動問的時候沒問到（連不上、GitHub 出錯），過 30 分鐘會再問一次，間隔是 `src/shared/update.js` 的 `RETRY_MINUTES`。
+
 GitHub 版的 ID 來自 `tools/build.js` 的 `RELEASE_KEY`。改掉這把公鑰，已經裝過 GitHub 版的人會變成另一個擴充功能、看不到原本的統計。
 
 ## 介面文字和多國語系
@@ -92,14 +95,16 @@ GitHub 版的 ID 來自 `tools/build.js` 的 `RELEASE_KEY`。改掉這把公鑰�
 - 新增一種語言：
   1. 加 `_locales/<語言>/messages.json`，`locale_code` 是資料夾名稱，`lang_tag` 是 BCP 47 寫法。
   2. 加到 `src/shared/i18n.js` 的 `i18nLocales()`、`tools/lib/i18n-check.js` 的 `LOCALES`、`src/options/options.js` 的 `LANGUAGE_NAMES`。
+- 安裝和更新的說明會寫到瀏覽器的按鈕，例如「載入解壓縮」。瀏覽器改名時，先改 `test/unit/browser-labels.test.js` 的表，再照沒過的測試改 `_locales/`、README 和 `tools/lib/project.js`。
 - 版本紀錄（`src/options/changelog.js`）和 GitHub Release 說明只寫繁中、英文、日文，其他語言的介面顯示英文的版本紀錄。
 - `content.js` 只有給開發者看的 console 訊息，那一行寫 `// i18n-ignore` 就不用翻。
 
 ## 檢查和測試
 
 - `node tools/check.js`：檢查版本號、版本紀錄、翻譯、打包清單和程式語法。要打包的程式裡出現 `innerHTML`、`eval` 這類會把字串當成 HTML 或程式執行的寫法也會擋下來，畫面一律用 `textContent`、`createElement` 建。
-- `node --test test/unit/*.test.js`：單元測試，檢查新版和打包。
+- `node --test test/unit/*.test.js`：單元測試，包含領寶箱、記統計、彈出視窗、設定頁、檢查新版、顏色對比和打包。網頁和瀏覽器是假的（`test/unit/fake-dom.js`、`test/unit/fake-browser.js`），跑的是 `src/` 真的程式。
 - `node test/server.js`：手動測試頁，見 README 的「測試」。
+- 單元測試和手動測試頁用同一個假寶箱 `test/fake-chest.js`，行為照 Twitch 網站寫。Twitch 改版時先改它，再看哪些測試沒過。
 
 ## 版本號
 

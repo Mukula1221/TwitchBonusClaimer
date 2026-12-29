@@ -183,6 +183,9 @@
   "opt_update_steps_firefox": {
     "message": "Откройте about:debugging#/runtime/this-firefox, нажмите «Загрузить временное дополнение…» и выберите скачанный zip."
   },
+  "opt_update_steps_dev": {
+    "message": "Версию для разработки обновляйте через git. Чтобы перейти на версию с GitHub, загрузите скачанную, а затем удалите эту. Статистика не перенесётся."
+  },
   "opt_update_open_extensions": {
     "message": "Открыть страницу расширений"
   },
@@ -204,6 +207,9 @@
   "upd_err_http": {
     "message": "GitHub вернул ошибку ($1).",
     "description": "$1 is an HTTP status code like 500."
+  },
+  "upd_err_not_found": {
+    "message": "На GitHub не найдено опубликованной версии."
   },
   "pop_time_minutes_one": {
     "message": "Примерно $1 минута"

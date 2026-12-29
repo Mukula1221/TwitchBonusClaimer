@@ -183,6 +183,9 @@
   "opt_update_steps_firefox": {
     "message": "Open about:debugging#/runtime/this-firefox, click “Load Temporary Add-on…”, and choose the downloaded zip."
   },
+  "opt_update_steps_dev": {
+    "message": "Update the development version with git. To switch to the GitHub release, load the download, then remove this version. Your stats won’t carry over."
+  },
   "opt_update_open_extensions": {
     "message": "Open extensions page"
   },
@@ -204,6 +207,9 @@
   "upd_err_http": {
     "message": "GitHub returned an error ($1).",
     "description": "$1 is an HTTP status code like 500."
+  },
+  "upd_err_not_found": {
+    "message": "Couldn’t find a published version on GitHub."
   },
   "pop_time_minutes_one": {
     "message": "About $1 minute"

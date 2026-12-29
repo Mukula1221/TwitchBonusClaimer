@@ -1,9 +1,8 @@
 'use strict';
 // 工具列彈出視窗：開關自動領取、顯示領取統計和目前分頁的狀況。
 (() => {
-  const { t, tn, formatLang, formatNumber } = TBC.i18n;
+  const { t, tn, formatLang, formatNumber, formatDuration } = TBC.i18n;
   const POINTS_PER_CLAIM = 50;
-  const CHANNEL_LIMIT = 8;
 
   const $ = (id) => document.getElementById(id);
 
@@ -13,6 +12,11 @@
     if (sec < 3600) return tn('time_minutes_ago', Math.floor(sec / 60));
     if (sec < 86400) return tn('time_hours_ago', Math.floor(sec / 3600));
     return new Date(ts).toLocaleString(formatLang(), { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+  }
+
+  function stayText(minutes) {
+    if (minutes < 1) return t('pop_time_under_minute');
+    return minutes < 60 ? tn('pop_time_minutes', minutes) : formatDuration(minutes);
   }
 
   function renderEnabled(enabled) {
@@ -31,9 +35,7 @@
 
     const list = $('channels');
     list.replaceChildren();
-    const entries = Object.entries(stats.channels || {})
-      .sort((a, b) => b[1] - a[1])
-      .slice(0, CHANNEL_LIMIT);
+    const entries = Object.entries(stats.channels || {}).sort((a, b) => b[1] - a[1]);
     if (!entries.length) {
       const li = document.createElement('li');
       li.className = 'muted';
@@ -55,9 +57,10 @@
     }
   }
 
+  // 「目前分頁」那一塊改了報讀軟體就會唸，沒變時不要重寫，免得每 2 秒唸一次
   function setLine(id, text, tone = '') {
     const el = $(id);
-    el.textContent = text;
+    if (el.textContent !== text) el.textContent = text;
     el.className = tone;
   }
 
@@ -74,16 +77,16 @@
     $('tab-message').hidden = ready;
     $('tab-info').hidden = !ready;
     if (!status) {
-      $('tab-message').textContent = t('pop_tab_not_running');
+      setLine('tab-message', t('pop_tab_not_running'), 'muted');
       return;
     }
     if (!status.channel) {
-      $('tab-message').textContent = t('pop_tab_not_channel');
+      setLine('tab-message', t('pop_tab_not_channel'), 'muted');
       return;
     }
     const minutes = Math.floor((Date.now() - status.watchingSince) / 60000);
     setLine('tab-channel', status.channel);
-    setLine('tab-time', minutes < 1 ? t('pop_time_under_minute') : tn('pop_time_minutes', minutes));
+    setLine('tab-time', stayText(minutes));
     if (status.hasSummary) setLine('tab-summary', t('pop_summary_found'), 'ok');
     else setLine('tab-summary', t('pop_summary_missing'), 'warn');
     if (!status.enabled) setLine('tab-bonus', t('pop_bonus_paused'), 'warn');
@@ -113,8 +116,11 @@
     chrome.storage.local.set({ enabled: e.target.checked });
   });
 
-  // 重設要按兩次，避免不小心清掉統計。
+  // 重設要按兩次，避免不小心清掉統計。連點兩下的第二下（detail 是 2）和按住 Enter 不放，都不算第二次。
   let resetTimer = null;
+  $('reset').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && e.repeat) e.preventDefault();
+  });
   $('reset').addEventListener('click', async (e) => {
     const btn = e.currentTarget;
     if (!btn.classList.contains('confirm')) {
@@ -126,10 +132,11 @@
       }, 3000);
       return;
     }
+    if (e.detail > 1) return;
     clearTimeout(resetTimer);
     btn.classList.remove('confirm');
     btn.textContent = t('pop_reset');
-    await chrome.storage.local.remove(['stats', 'history']);
+    await chrome.storage.local.remove('stats');
   });
 
   const openSettings = () => chrome.runtime.openOptionsPage();

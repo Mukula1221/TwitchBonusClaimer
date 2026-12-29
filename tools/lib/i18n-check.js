@@ -1,6 +1,8 @@
 // 多國語系的檢查，tools/check.js 用：
 // 每種語言的 key 要跟繁體中文一樣、替換值 $1 $2 要對得上、程式用到的 key 都要有、HTML 裡的預設文字要跟繁體中文一樣、
 // 程式和 HTML 裡不能還有沒翻到的中文。比對網頁文字用的中文（例如認寶箱按鈕）在那一行寫 i18n-ignore 跳過。
+const { scanJs } = require('./js-scan');
+
 const HAN = /[㐀-鿿豈-﫿]/;
 // 介面的語言，要跟 src/shared/i18n.js 的 i18nLocales() 一樣
 const LOCALES = ['zh_TW', 'nan_TW', 'zh_CN', 'en', 'ja', 'ko', 'de', 'fr', 'es', 'pt_BR', 'it', 'ru', 'pl', 'tr', 'th', 'vi', 'id'];
@@ -84,63 +86,9 @@ const ignored = (text, index) => {
 
 // 找出字串裡沒翻到的中文。跳過註解和正規表示式，正規表示式裡的中文是拿來比對網頁文字的。
 function untranslatedInJs(name, text) {
-  const problems = [];
-  const regexAfterWord = new Set(['return', 'typeof', 'case', 'do', 'else', 'in', 'of', 'new', 'delete', 'void', 'throw', 'yield', 'await']);
-  let prev = '';
-  let word = '';
-  let i = 0;
-  while (i < text.length) {
-    const c = text[i];
-    if (c === '/' && text[i + 1] === '/') {
-      const end = text.indexOf('\n', i);
-      i = end < 0 ? text.length : end;
-      continue;
-    }
-    if (c === '/' && text[i + 1] === '*') {
-      const end = text.indexOf('*/', i + 2);
-      i = end < 0 ? text.length : end + 2;
-      continue;
-    }
-    if (c === "'" || c === '"' || c === '`') {
-      let j = i + 1;
-      while (j < text.length && text[j] !== c) j += text[j] === '\\' ? 2 : 1;
-      const literal = text.slice(i + 1, j);
-      if (HAN.test(literal) && !ignored(text, i)) problems.push(name + ':' + lineOf(text, i) + ' 還有沒翻到的中文：' + literal.slice(0, 40));
-      i = j + 1;
-      prev = c;
-      word = '';
-      continue;
-    }
-    if (c === '/' && (/[(,=:[!&|?{};+\-*%<>~^]/.test(prev) || prev === '' || regexAfterWord.has(word))) {
-      let j = i + 1;
-      let inClass = false;
-      while (j < text.length && text[j] !== '\n') {
-        if (text[j] === '\\') j++;
-        else if (text[j] === '[') inClass = true;
-        else if (text[j] === ']') inClass = false;
-        else if (text[j] === '/' && !inClass) break;
-        j++;
-      }
-      i = j + 1;
-      prev = '/';
-      word = '';
-      continue;
-    }
-    if (/[A-Za-z0-9_$]/.test(c)) {
-      let j = i;
-      while (j < text.length && /[A-Za-z0-9_$]/.test(text[j])) j++;
-      word = text.slice(i, j);
-      prev = 'a';
-      i = j;
-      continue;
-    }
-    if (!/\s/.test(c)) {
-      prev = c;
-      word = '';
-    }
-    i++;
-  }
-  return problems;
+  return scanJs(text)
+    .filter(({ type, start, end }) => (type === 'string' || type === 'template') && HAN.test(text.slice(start, end)) && !ignored(text, start - 1))
+    .map(({ start, end }) => name + ':' + lineOf(text, start - 1) + ' 還有沒翻到的中文：' + text.slice(start, end).slice(0, 40));
 }
 
 const ATTRS = { placeholder: 'data-i18n-placeholder', title: 'data-i18n-title', 'aria-label': 'data-i18n-aria-label', 'data-tip': 'data-i18n-tip' };

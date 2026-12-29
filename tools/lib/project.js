@@ -12,14 +12,15 @@ function readManifest() {
   return JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.json'), 'utf8'));
 }
 
-// changelog.js 是給設定頁用的瀏覽器腳本，在 vm 裡跑一次，從 TBC.changelog 拿出來
-function readChangelog() {
-  const code = fs.readFileSync(path.join(ROOT, CHANGELOG_JS), 'utf8');
+// src/ 的瀏覽器腳本在 vm 裡跑一次，回傳它放進 TBC 的東西。只能用在載入時不碰 chrome API 的檔
+function loadBrowserScript(rel) {
   const sandbox = {};
   sandbox.globalThis = sandbox;
-  vm.runInNewContext(code, sandbox, { filename: CHANGELOG_JS });
-  return sandbox.TBC.changelog;
+  vm.runInNewContext(fs.readFileSync(path.join(ROOT, rel), 'utf8'), sandbox, { filename: rel });
+  return sandbox.TBC;
 }
+
+const readChangelog = () => loadBrowserScript(CHANGELOG_JS).changelog;
 
 // 作業系統和雲端硬碟自己產生的檔案，資料夾展開時跳過，不要打包進去
 const JUNK = new Set(['desktop.ini', 'thumbs.db', '.ds_store']);
@@ -76,9 +77,9 @@ const RELEASE_TEXT = {
     notes: '要注意',
     install: '安裝或更新',
     steps: (zip, firefoxZip, storeZip) => [
-      'Edge、Chrome：下載下面的 `' + zip + '`，解壓縮後在擴充功能管理頁打開「開發人員模式」，按「載入解壓縮」選那個資料夾。',
+      'Edge、Chrome：下載下面的 `' + zip + '`，解壓縮後在擴充功能管理頁打開「開發人員模式」，按「載入解壓縮」（Chrome 叫「載入未封裝項目」）選那個資料夾。',
       '已經裝過 GitHub 版的話，照一樣的步驟載入新版，領取統計和設定會留著。',
-      'Firefox：下載下面的 `' + firefoxZip + '`，在 `about:debugging#/runtime/this-firefox` 按「載入暫時附加元件」選那個 zip。關掉 Firefox 就會移除，下次要再載入。',
+      'Firefox：下載下面的 `' + firefoxZip + '`，在 `about:debugging#/runtime/this-firefox` 按「載入暫用附加元件」選那個 zip。關掉 Firefox 就會移除，下次要再載入。',
       '`' + storeZip + '` 是上傳到 Chrome、Edge 商店用的，自己安裝請用上面的檔案。',
     ],
     readme: ['README.md', '#安裝', '完整步驟：'],
@@ -100,7 +101,7 @@ const RELEASE_TEXT = {
     notes: '注意',
     install: 'インストールと更新',
     steps: (zip, firefoxZip, storeZip) => [
-      'Edge、Chrome：下の `' + zip + '` をダウンロードして展開します。拡張機能ページで「デベロッパーモード」をオンにし、「パッケージ化されていない拡張機能を読み込む」でそのフォルダーを選びます。',
+      'Edge、Chrome：下の `' + zip + '` をダウンロードして展開します。拡張機能ページで「デベロッパー モード」（Edge では「開発者モード」）をオンにし、「パッケージ化されていない拡張機能を読み込む」（Edge では「展開して読み込み」）でそのフォルダーを選びます。',
       'GitHub 版をすでに使っている場合も同じ手順で読み込みます。統計と設定はそのまま残ります。',
       'Firefox：下の `' + firefoxZip + '` をダウンロードし、`about:debugging#/runtime/this-firefox` で「一時的なアドオンを読み込む」を押してその zip を選びます。Firefox を閉じると削除されるため、次回また読み込む必要があります。',
       '`' + storeZip + '` は Chrome と Edge のストアにアップロードするためのものです。自分でインストールするときは上のファイルを使ってください。',
@@ -129,4 +130,4 @@ function renderReleaseNotes(entry, repoUrl) {
   return lines.join('\n').replace(/\n+---\n*$/, '\n');
 }
 
-module.exports = { ROOT, CHANGELOG_JS, readManifest, readChangelog, packageFiles, zipName, firefoxZipName, chromiumStoreZipName, renderChangelogMd, renderReleaseNotes };
+module.exports = { ROOT, CHANGELOG_JS, readManifest, loadBrowserScript, readChangelog, packageFiles, zipName, firefoxZipName, chromiumStoreZipName, renderChangelogMd, renderReleaseNotes };

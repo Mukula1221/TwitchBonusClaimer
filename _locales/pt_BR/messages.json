@@ -178,10 +178,13 @@
     "message": "Notas da versão"
   },
   "opt_update_steps_chromium": {
-    "message": "Descompacte o download, clique em “Carregar sem compactação” na página de extensões e escolha essa pasta. As estatísticas continuam."
+    "message": "Descompacte o download, clique em “Carregar sem compactação” (“Carregar sem pacote” no Edge) na página de extensões e escolha essa pasta. As estatísticas continuam."
   },
   "opt_update_steps_firefox": {
     "message": "Abra about:debugging#/runtime/this-firefox, clique em “Carregar extensão temporária…” e escolha o zip baixado."
+  },
+  "opt_update_steps_dev": {
+    "message": "Atualize a versão de desenvolvimento com git. Para mudar para a versão do GitHub, carregue a que você baixou e depois remova esta. As estatísticas não são transferidas."
   },
   "opt_update_open_extensions": {
     "message": "Abrir página de extensões"
@@ -204,6 +207,9 @@
   "upd_err_http": {
     "message": "O GitHub retornou um erro ($1).",
     "description": "$1 is an HTTP status code like 500."
+  },
+  "upd_err_not_found": {
+    "message": "Nenhuma versão publicada foi encontrada no GitHub."
   },
   "pop_time_minutes_one": {
     "message": "Cerca de $1 minuto"

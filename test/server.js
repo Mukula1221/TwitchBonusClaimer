@@ -15,9 +15,16 @@ const types = {
 
 http
   .createServer((req, res) => {
-    const url = decodeURIComponent(req.url.split('?')[0]);
+    let url;
+    try {
+      url = decodeURIComponent(req.url.split('?')[0]);
+    } catch {
+      // 網址裡有解不開的 %，例如 /%
+      res.writeHead(400);
+      return res.end('bad url');
+    }
     let file = path.normalize(path.join(root, url));
-    if (!file.startsWith(root)) {
+    if (!file.startsWith(root + path.sep)) {
       res.writeHead(403);
       return res.end();
     }

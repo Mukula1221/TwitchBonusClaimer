@@ -1,15 +1,18 @@
-/* 彈出視窗和設定頁共用的顏色、字型、按鈕 */
+/* 彈出視窗和設定頁共用的顏色、字型、按鈕。改顏色後跑單元測試，test/unit/contrast.test.js 會檢查看不看得清楚 */
 :root {
   --bg: #ffffff;
   --fg: #18181b;
   --muted: #6b6b76;
   --card: #f4f1fb;
   --border: #e4ddf3;
-  --accent: #9146ff;
+  --accent: #8839ff;
   --accent-fg: #ffffff;
-  --off: #c9c6d1;
-  --ok: #15803d;
+  --off: #8f8b9a;
+  --knob: #ffffff;
+  --ok: #147a3a;
   --warn: #b45309;
+  --danger: #d93036;
+  --danger-fg: #ffffff;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -19,7 +22,8 @@
     --card: #26262c;
     --border: #35353d;
     --accent: #a970ff;
-    --off: #53535f;
+    --accent-fg: #18181b;
+    --off: #6b6b77;
     --ok: #4ade80;
     --warn: #fbbf24;
   }
@@ -53,5 +57,7 @@ button {
   cursor: pointer;
 }
 button:hover { border-color: var(--accent); }
+button[aria-disabled="true"] { opacity: 0.5; cursor: default; }
+button[aria-disabled="true"]:hover { border-color: var(--border); }
 button.link { padding: 0; border: none; color: var(--accent); }
 button.link:hover { text-decoration: underline; }
