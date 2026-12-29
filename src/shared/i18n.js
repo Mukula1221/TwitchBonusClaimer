@@ -80,6 +80,13 @@
     return Number(n).toLocaleString(formatLang());
   }
 
+  // 「3 小時 7 分鐘」這種寫法。單位和單複數由瀏覽器照介面語言產生，不用翻譯
+  function formatDuration(minutes) {
+    const part = (value, unit) => new Intl.NumberFormat(formatLang(), { style: 'unit', unit, unitDisplay: 'long' }).format(value);
+    const hours = part(Math.floor(minutes / 60), 'hour');
+    return minutes % 60 ? hours + ' ' + part(minutes % 60, 'minute') : hours;
+  }
+
   // 改用指定語言的翻譯。locale 是 null、或跟瀏覽器挑的一樣時，回到 chrome.i18n。
   function useLocale(locale, messages) {
     const forced = locale && messages && locale !== browserLocale();
@@ -138,5 +145,5 @@
     });
   }
 
-  TBC.i18n = { i18nLocales, fillMessage, t, hasMessage, tn, browserLocale, uiLocale, pickLocale, uiLang, formatLang, formatNumber, useLocale, chosenLocale, rememberLocale, localeUrl, applyI18n };
+  TBC.i18n = { i18nLocales, fillMessage, t, hasMessage, tn, browserLocale, uiLocale, pickLocale, uiLang, formatLang, formatNumber, formatDuration, useLocale, chosenLocale, rememberLocale, localeUrl, applyI18n };
 })();
