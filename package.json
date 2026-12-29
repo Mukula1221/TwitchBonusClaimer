@@ -11,6 +11,6 @@
     "test:page": "node test/server.js"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=22.2"
   }
 }

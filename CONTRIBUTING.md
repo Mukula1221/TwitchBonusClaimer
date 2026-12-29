@@ -4,7 +4,7 @@
 
 - Edge 或 Chrome，版本 108 以上。
 - 要測 Firefox 版的話，Firefox 140 以上。
-- Node.js 22 以上。只用來跑檢查、測試和打包，不用 `npm install`，也沒有要裝的套件。
+- Node.js 22.2 以上。只用來跑檢查、測試和打包，不用 `npm install`，也沒有要裝的套件。
 
 ## 載入開發中的版本
 

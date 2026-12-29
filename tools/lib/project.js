@@ -12,14 +12,15 @@ function readManifest() {
   return JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.json'), 'utf8'));
 }
 
-// changelog.js 是給設定頁用的瀏覽器腳本，在 vm 裡跑一次，從 TBC.changelog 拿出來
-function readChangelog() {
-  const code = fs.readFileSync(path.join(ROOT, CHANGELOG_JS), 'utf8');
+// src/ 的瀏覽器腳本在 vm 裡跑一次，回傳它放進 TBC 的東西。只能用在載入時不碰 chrome API 的檔
+function loadBrowserScript(rel) {
   const sandbox = {};
   sandbox.globalThis = sandbox;
-  vm.runInNewContext(code, sandbox, { filename: CHANGELOG_JS });
-  return sandbox.TBC.changelog;
+  vm.runInNewContext(fs.readFileSync(path.join(ROOT, rel), 'utf8'), sandbox, { filename: rel });
+  return sandbox.TBC;
 }
+
+const readChangelog = () => loadBrowserScript(CHANGELOG_JS).changelog;
 
 // 作業系統和雲端硬碟自己產生的檔案，資料夾展開時跳過，不要打包進去
 const JUNK = new Set(['desktop.ini', 'thumbs.db', '.ds_store']);
@@ -129,4 +130,4 @@ function renderReleaseNotes(entry, repoUrl) {
   return lines.join('\n').replace(/\n+---\n*$/, '\n');
 }
 
-module.exports = { ROOT, CHANGELOG_JS, readManifest, readChangelog, packageFiles, zipName, firefoxZipName, chromiumStoreZipName, renderChangelogMd, renderReleaseNotes };
+module.exports = { ROOT, CHANGELOG_JS, readManifest, loadBrowserScript, readChangelog, packageFiles, zipName, firefoxZipName, chromiumStoreZipName, renderChangelogMd, renderReleaseNotes };
