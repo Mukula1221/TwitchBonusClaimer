@@ -16,7 +16,7 @@ test('只有 GitHub 版有 key，商店版和 Firefox 版沒有', () => {
 test('Firefox 版的背景程式改列在 background.scripts，順序是 importScripts 的檔在前、background.js 最後', () => {
   const m = targetManifest('firefox');
   assert.equal(m.background.service_worker, undefined);
-  assert.deepEqual(m.background.scripts, ['src/shared/update.js', 'src/background/background.js']);
+  assert.deepEqual(m.background.scripts, ['src/shared/update.js', 'src/background/stats.js', 'src/background/background.js']);
   assert.deepEqual(backgroundScripts(), m.background.scripts);
 });
 

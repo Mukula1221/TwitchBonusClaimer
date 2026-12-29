@@ -28,7 +28,8 @@ _locales/<語言>/messages.json  介面文字，17 種語言
 icons/                        圖示，用 node tools/make-icons.js 產生
 src/
   background/background.js    背景程式，每天叫一次檢查新版
-  content/content.js          在 Twitch 頁面上找寶箱、點下去、記統計
+    stats.js                  記領取統計，Twitch 分頁領到時通知它
+  content/content.js          在 Twitch 頁面上找寶箱、點下去
   popup/                      工具列彈出視窗
   options/                    設定頁：語言、檢查新版、版本紀錄
     changelog.js              每一版改了什麼

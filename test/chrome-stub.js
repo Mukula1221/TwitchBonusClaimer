@@ -10,6 +10,13 @@
     setTimeout(() => listeners.forEach((fn) => fn(changes, 'local')), 0);
   }
 
+  // 同一頁裡沒有真的分頁和背景程式，兩種 sendMessage 都直接交給這一頁註冊的 onMessage
+  const deliver = (msg) =>
+    new Promise((resolve, reject) => {
+      if (!messageListeners.length) return reject(new Error('Receiving end does not exist.'));
+      messageListeners.forEach((fn) => fn(msg, {}, resolve));
+    });
+
   // 翻譯檔是同一個網站上的檔案，同步讀，跟擴充功能裡 chrome.i18n 一樣一載入就能用
   function readJson(url) {
     const xhr = new XMLHttpRequest();
@@ -28,6 +35,7 @@
       getManifest: () => manifest,
       openOptionsPage: () => console.log('openOptionsPage'),
       onMessage: { addListener: (fn) => messageListeners.push(fn) },
+      sendMessage: (msg) => deliver(msg),
     },
     i18n: {
       getMessage(key, subs = []) {
@@ -40,17 +48,11 @@
         return { installType: 'development', id: 'test' };
       },
     },
-    // 同一頁裡沒有真的分頁，tabs.sendMessage 直接交給這一頁註冊的 onMessage。
     tabs: {
       async query() {
         return [{ id: 1 }];
       },
-      sendMessage(tabId, msg) {
-        return new Promise((resolve, reject) => {
-          if (!messageListeners.length) return reject(new Error('Receiving end does not exist.'));
-          messageListeners.forEach((fn) => fn(msg, {}, resolve));
-        });
-      },
+      sendMessage: (tabId, msg) => deliver(msg),
       async create({ url }) {
         console.log('tabs.create', url);
       },

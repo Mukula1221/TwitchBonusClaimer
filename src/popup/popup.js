@@ -129,7 +129,7 @@
     clearTimeout(resetTimer);
     btn.classList.remove('confirm');
     btn.textContent = t('pop_reset');
-    await chrome.storage.local.remove(['stats', 'history']);
+    await chrome.storage.local.remove('stats');
   });
 
   const openSettings = () => chrome.runtime.openOptionsPage();

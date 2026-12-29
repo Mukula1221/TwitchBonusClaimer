@@ -7,7 +7,7 @@ After you watch a Twitch channel for a while, a chest-shaped bonus button appear
 ## Features
 
 - Clicks the chest as soon as it appears, after a random 0.8–2.5 second pause.
-- Counts a claim only after the chest disappears. If a click does nothing, it waits 30 seconds before trying again.
+- Counts a claim only when Twitch accepts it. If a claim fails or a click does nothing, it waits 30 seconds before trying again.
 - Keeps working when you switch channels from the sidebar.
 - The toolbar popup turns auto-claim on or off and shows how many chests you claimed, the approximate points, and claims per channel.
 - The popup's "This tab" section shows the channel, how long you've been there, and whether the points area and the chest were found.
